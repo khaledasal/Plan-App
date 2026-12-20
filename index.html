@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="2027 Plan">
+<meta name="theme-color" content="#f5f4f0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>2027 Plan</title>
+<style>
+:root{
+  --bg:#f5f4f0;--panel:#ffffff;--ink:#1c2230;--muted:#6b7280;--line:#e5e2da;--line2:#efede7;
+  --accent:#1f4e8c;--accent-ink:#ffffff;--accent-soft:#e8eef8;
+  --good:#17714a;--good-soft:#e2f3e9;--bad:#b42318;--bad-soft:#fcebe9;--warn:#8a5a00;--warn-soft:#fff3d4;
+  --input:#fffdf4;--shadow:0 1px 2px rgba(20,24,36,.06),0 1px 1px rgba(20,24,36,.04);
+  --s1:#2a78d6;--grid:#ebe9e3;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14171d;--panel:#1c2027;--ink:#e7e9ee;--muted:#9aa3b2;--line:#2c313b;--line2:#252a33;
+  --accent:#7aa7e8;--accent-ink:#0f1520;--accent-soft:#1f2b3d;--good:#58c08f;--good-soft:#173326;--bad:#f0827a;--bad-soft:#3a1f1d;
+  --warn:#e3b14f;--warn-soft:#3a2f17;--input:#232833;--shadow:none;--s1:#3987e5;--grid:#2c313b}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:14px/1.55 -apple-system,"Segoe UI",Tahoma,"Geeza Pro","Noto Sans Arabic",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.shell{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+nav{background:var(--panel);border-inline-end:1px solid var(--line);padding:18px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+nav .brand{font-weight:700;font-size:18px;padding:0 10px 14px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;padding:8px 10px;border-radius:8px;cursor:pointer;text-align:start}
+nav button:hover{background:var(--line2)}
+nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav .ic{width:18px;text-align:center;opacity:.8}
+main{padding:22px 28px 60px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:14px;margin:0 0 8px;color:var(--muted);font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}
+.grid .card{margin-bottom:0}
+.big{font-size:26px;font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--ink)}
+.pill.ok{background:var(--good-soft);color:var(--good);border-color:transparent}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;padding:7px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{background:var(--line2)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:3px 9px;font-size:12px}
+.x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 6px}
+.x:hover{color:var(--bad)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+input.num{width:84px;text-align:center}
+input.num.s{width:64px}
+input.wide,textarea.wide{width:100%}
+textarea{resize:vertical;min-height:34px}
+.scroll{overflow:auto;max-width:100%}
+table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--line2);text-align:start;vertical-align:middle;white-space:nowrap}
+table.t th{color:var(--muted);font-weight:600;font-size:12px;background:var(--panel);position:sticky;top:0}
+table.t td.wrap,table.t th.wrap{white-space:normal;min-width:180px}
+table.t td.n,table.t th.n{text-align:center}
+table.t tr.sum td{font-weight:700;border-top:1px solid var(--line)}
+table.t tr.sec td{background:var(--accent-soft);color:var(--accent);font-weight:600}
+table.grid2 th:first-child,table.grid2 td:first-child{position:sticky;inset-inline-start:0;background:var(--panel);z-index:1;min-width:190px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.bar{height:8px;background:var(--line2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar.over i{background:var(--bad)}
+.st{border:0;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;min-width:74px}
+.st0{background:var(--line2);color:var(--muted)}.st1{background:var(--warn-soft);color:var(--warn)}.st2{background:var(--good-soft);color:var(--good)}
+.task{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line2)}
+.task .tx{flex:1}
+.task.done .tx{color:var(--muted);text-decoration:line-through}
+.task input.note{width:220px;font-size:12px}
+.hab td.c{padding:2px;text-align:center}
+.hab input[type=checkbox]{width:18px;height:18px;accent-color:var(--good);cursor:pointer}
+.banner{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:14px;flex-wrap:wrap}
+.banner.info{background:var(--accent-soft);color:var(--accent)}
+.form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
+.toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+[dir=rtl] .toast{transform:translateX(50%)}
+.toast.on{opacity:1}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.card select,.card input{max-width:100%}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.gcard{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;background:var(--panel)}
+.gcard.done{opacity:.6}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--line2);color:var(--muted)}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{fill:var(--muted);font-size:10px;font-family:inherit}
+.hb{display:grid;grid-template-columns:minmax(110px,200px) 1fr auto;gap:8px 12px;align-items:center;font-size:13px}
+.hb .tr{height:14px;position:relative}
+.hb .tr i{position:absolute;top:0;bottom:0;left:0;background:var(--s1);border-radius:0 4px 4px 0}
+.hb .v{text-align:end;min-width:96px;white-space:nowrap}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:2px 0 6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--s1);margin-inline-end:6px;vertical-align:-1px}
+.sw.line{height:2px;width:14px;border-radius:2px;vertical-align:3px}
+.sw.dash{height:0;width:14px;border-top:2px dashed var(--muted);background:none;border-radius:0;vertical-align:3px}
+.sw.tick{height:2px;width:12px;border-radius:2px;background:var(--ink);vertical-align:3px}
+.stat{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:4px}
+.stat b{color:var(--ink);font-size:15px;display:block}
+#tip{position:fixed;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.14);border-radius:8px;padding:6px 10px;font-size:12px;display:none;z-index:10;white-space:pre-line}
+@media (max-width:820px){
+  html,body{overflow-x:hidden;max-width:100%}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  main{min-width:0;max-width:100vw}
+  .card,.grid,.tabs,.row,.form{max-width:100%;min-width:0}
+  table.t td input.wide{min-width:0!important}
+  .card{overflow-x:auto}
+  .task{flex-wrap:wrap}
+  .task .tx{flex:1 1 60%}
+  .task input.note,.task select{flex:1 1 40%;width:auto}
+  nav{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;display:flex;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px;border-inline-end:0;border-top:1px solid var(--line);z-index:8;-webkit-overflow-scrolling:touch}
+  nav .brand{display:none}
+  nav button{width:auto;white-space:nowrap;flex-direction:column;gap:2px;font-size:11px;padding:6px 10px;min-width:64px}
+  nav .ic{font-size:17px;width:auto}
+  main{padding:14px 12px calc(84px + env(safe-area-inset-bottom));padding-top:calc(14px + env(safe-area-inset-top))}
+  input,select,textarea{font-size:16px}
+  .form label{flex:1 1 140px}
+  .form .btn.primary{width:100%;padding:11px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .big{font-size:21px}
+  .card{padding:13px;border-radius:12px}
+  h1{font-size:20px}
+  .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="shell"><nav id="nav"></nav><main id="main"></main></div>
+<div class="toast" id="toast"></div>
+<div id="tip"></div>
+<input type="file" id="importFile" accept=".xlsx,.json" hidden>
+<script>const SEED={"tasks":[],"goals":[],"categories":[{"id":"rent","name":{"ar":"الإيجار","en":"Rent"},"monthly":true,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"groceries","name":{"ar":"البقالة","en":"Groceries"},"monthly":false,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"eatingOut","name":{"ar":"الأكل بره","en":"Eating out"},"monthly":false,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"gymPhone","name":{"ar":"الجيم","en":"Gym"},"monthly":true,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"subscriptions","name":{"ar":"الاشتراكات","en":"Subscriptions"},"monthly":true,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"travel","name":{"ar":"توفير السفر","en":"Travel savings"},"monthly":true,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"french","name":{"ar":"فرنسي أونلاين","en":"Online French lessons"},"monthly":false,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"family","name":{"ar":"دعم الأسرة","en":"Family support"},"monthly":true,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"bigPurchases","name":{"ar":"المشتريات الكبيرة","en":"Big purchases"},"monthly":false,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"clothes","name":{"ar":"اللبس","en":"Clothes"},"monthly":false,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"activities","name":{"ar":"أنشطة عشوائية","en":"Random activities"},"monthly":false,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"creditCard","name":{"ar":"الكريديت كارد","en":"Credit card"},"monthly":true,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"charity","name":{"ar":"صدقة","en":"Charity"},"monthly":true,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]},{"id":"phone","name":{"ar":"الموبايل","en":"Phone"},"monthly":true,"plan":[0,0,0,0,0,0,0,0,0,0,0,0,0]}],"investName":{"ar":"الاستثمار (أمر شهري)","en":"Investing (monthly order)"},"purchases":[],"books":[],"vacation":[],"light":[],"lightNote":"","vacNote":"","week":[],"everyDay":"","habits":[],"lifts":[],"weekPlan":[]};</script>
+<script>
+"use strict";
+/* ---------------- constants ---------------- */
+const MK=["2026-12"];for(let m=1;m<=12;m++)MK.push("2027-"+String(m).padStart(2,"0"));
+const GM=["2026-10","2026-11"].concat(MK);
+const WEEK0=new Date(2026,10,23);
+const WEEKS=[];for(let i=0;i<58;i++)WEEKS.push(addDays(WEEK0,7*i));
+const VSTART=[];
+const MN={ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+          en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]};
+const STORE="plan2027_state_v1";
+const APP_VERSION="5.4";
+const PUBLIC=true;
+const IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const PLX_IDS=new Set(["groceries","eatingOut"]);
+const HABIT_START="2026-11-26";
+const AUTO_IDS=new Set(["rent","gymPhone","phone","subscriptions","creditCard"]);
+const NOCASH=new Set(["creditCard","charity","family"]);
+const DEFAULT_SUBS=["Hobbies (drawing)","Pharmacy and health","Household","Personal care","Gifts","Entertainment and outings","Sports","Other"];
+const NO_CHART=new Set(["rent","gymPhone","subscriptions","family","french","travel","creditCard","charity","phone"]);
+const WD=[1,2,3,4,5,6,0],WDL="SMTWTFS";
+
+/* ---------------- i18n ---------------- */
+const I={
+ar:{app:"خطة 2027",home:"الرئيسية",expenses:"المصروفات",budget:"الميزانية",tasks:"المهام",goals:"الأهداف",habits:"العادات",gym:"الجيم",vacation:"الإجازات",purchases:"المشتريات",books:"الكتب",week:"الأسبوع",backup:"النسخة الاحتياطية",
+ lang:"English",thisWeek:"الأسبوع ده",thisMonth:"الشهر ده",spent:"المصروف",plan:"الخطة",diff:"الفرق",left:"باقي",over:"زيادة",invest:"الاستثمار",investPlan:"خطة الاستثمار",
+ tasksMonth:"مهام الشهر",nextTrip:"الرحلة الجاية",daysLeft:"يوم",todayHabits:"عادات النهارده",quickAdd:"سجّل مصروف",date:"التاريخ",cat:"البند",amount:"المبلغ (يورو)",note:"ملاحظة",add:"إضافة",
+ added:"اتسجّل",weekOf:"أسبوع",prev:"السابق",next:"التالي",today:"النهارده",noTx:"مفيش مصروفات متسجلة في الأسبوع ده.",txs:"المصروفات المتسجلة",allWeeks:"كل الأسابيع",
+ actual:"الفعلي",total:"الإجمالي",totalSpend:"إجمالي المصاريف",planSpend:"خطة المصاريف",mtd:"الفرق التراكمي في الشهر",salary:"صافي المرتب الشهري",unalloc:"غير مخصص",
+ subsTitle:"الاشتراكات",subsHint:"خطة بند الاشتراكات = مجموع القايمة دي في كل شهر.",name:"الاسم",cats:"البنود",addCat:"بند جديد",monthlyBill:"فاتورة شهرية (أول الشهر)",
+ budgetHint:"الاستثمار = المرتب ناقص كل البنود. الأرقام الحمرا معناها صرفت أكتر من الخطة. الشهر بيفضل فاضي لحد ما تسجل فيه مصروف.",
+ weeklyHint:"الفواتير الشهرية (الإيجار، الجيم والموبايل، الاشتراكات، دعم الأسرة، الاستثمار) بتتحسب في أول يوم في الشهر، والباقي بيتوزع على أيام الشهر.",
+ st:["لسه","شغال","تم"],bst:["لسه","بقرا","خلصت"],addTask:"مهمة جديدة",progress:"الإنجاز",allMonths:"السنة كلها",deadline:"الديدلاين والمايلستونز",status:"الحالة",notes:"ملاحظات",goal:"الهدف",
+ habit:"العادة",target:"الهدف (أيام)",done:"تم",rate:"النسبة",addHabit:"عادة جديدة",month:"الشهر",
+ gymTargets:"الأهداف النهائية (ديسمبر 2027)",weight:"الوزن (كجم)",fat:"الدهون %",muscle:"العضل (كجم)",coach:"ملاحظات الكوتش",fatKg:"دهون (كجم)",muscleGap:"فرق العضل",fatGap:"فرق الدهون",muscleChg:"تغير العضل",
+ gymHint:"اكتب الأهداف بعد ما تتكلم مع الكوتش، والخطة الشهرية بتتوزع لوحدها من قياس نوفمبر 2026. الأخضر = ماشي على الخطة أو أحسن.",lifts:"أوزان التمارين (كجم)",exercise:"التمرين",start:"البداية",inc:"الزيادة الشهرية",latest:"آخر وزن",gain:"الزيادة",addLift:"تمرين جديد",
+ entitle:"رصيد 2027",carried:"مرحّل من 2026",available:"المتاح",period:"الفترة",daysOff:"أيام إجازة",fromBal:"من رصيدك",comp:"تعويض",booked:"محجوز",remaining:"الباقي من رصيدك",lightTitle:"توزيع الشغل حوالين الإجازات",before:"قبلها",during:"أثناءها",after:"بعدها",
+ item:"الحاجة",price:"السعر",buyMonth:"شهر الشراء",bought:"اشتريت",actualPrice:"السعر الفعلي",addItem:"حاجة جديدة",savings:"رصيد التجميع",monthlySave:"تجميع شهري",buys:"مشتريات",balance:"الرصيد",
+ book:"الكتاب",pages:"الصفحات",learned:"3 حاجات اتعلمتها",tried:"تجربة جربتها",day:"اليوم",morning:"الصبح والشغل",evening:"بعد الشغل",everyDay:"كل يوم",
+ bkTitle:"النسخة الاحتياطية في إكسل",autoOn:"الحفظ التلقائي في ملف الإكسل شغال",autoOff:"الحفظ التلقائي متوقف",autoNone:"مفيش ملف إكسل مربوط",
+ linkFile:"اختار ملف الإكسل للحفظ التلقائي",resume:"شغّل الحفظ التلقائي",downloadX:"نزّل نسخة إكسل دلوقتي",importX:"استرجع من نسخة إكسل",lastBk:"آخر نسخة",never:"لسه",
+ bkHint1:"كل بياناتك محفوظة على الجهاز ده جوه الأبلكيشن، ومش بتروح لأي مكان على النت.",
+ bkHint2:"اربط ملف إكسل مرة واحدة، والأبلكيشن هيحفظ فيه كل تعديل لوحده. لو قفلت الأبلكيشن وفتحته تاني، دوس 'شغّل الحفظ التلقائي' مرة.",
+ bkHint3:"الملف فيه تابات تقدر تقراها (المصروفات، الأسابيع، الميزانية، المهام...) وتاب _backup الأبلكيشن بيسترجع منه. التعديل في الإكسل نفسه مش بيرجع للأبلكيشن.",
+ noFs:"المتصفح ده مش بيدعم الحفظ التلقائي في ملف. استخدم Chrome أو Edge، أو نزّل نسخة يدوي كل أسبوع.",
+ fileOpen:"مقدرتش أحفظ في ملف الإكسل. لو مفتوح في Excel اقفله.",saved:"اتحفظ",restored:"البيانات اترجعت من النسخة",badFile:"الملف ده مش نسخة من الأبلكيشن.",confirmImport:"هتستبدل كل البيانات الحالية بالنسخة دي. موافق؟",
+ reset:"امسح كل البيانات وارجع للخطة الأصلية",confirmReset:"متأكد؟ كل اللي سجلته هيتمسح.",remind:"بقالك أكتر من أسبوع من غير نسخة احتياطية.",backupNow:"اعمل نسخة",
+ lang2:"اللغة",del:"مسح",ofTotal:"من",investing:"الاستثمار (أمر شهري)",custom:"بند خاص",weekPlanNote:"الخطة هنا بتتحسب من تاب الميزانية.",sheetHint:"اسحب الجدول يمين وشمال عشان تشوف كل الأسابيع."},
+en:{app:"2027 Plan",home:"Home",expenses:"Expenses",budget:"Budget",tasks:"Tasks",goals:"Goals",habits:"Habits",gym:"Gym",vacation:"Vacation",purchases:"Purchases",books:"Books",week:"Week",backup:"Backup",
+ lang:"عربي",thisWeek:"This week",thisMonth:"This month",spent:"Spent",plan:"Plan",diff:"Difference",left:"left",over:"over",invest:"Investing",investPlan:"Investing plan",
+ tasksMonth:"This month's tasks",nextTrip:"Next trip",daysLeft:"days",todayHabits:"Today's habits",quickAdd:"Log an expense",date:"Date",cat:"Item",amount:"Amount (euros)",note:"Note",add:"Add",
+ added:"Logged",weekOf:"Week of",prev:"Previous",next:"Next",today:"Today",noTx:"No expenses logged this week.",txs:"Logged expenses",allWeeks:"All weeks",
+ actual:"Actual",total:"Total",totalSpend:"Total spending",planSpend:"Spending plan",mtd:"Month-to-date difference",salary:"Net monthly salary",unalloc:"Unallocated",
+ subsTitle:"Subscriptions",subsHint:"The Subscriptions plan = the monthly ones every month, plus each yearly one in the month it renews. Pick the renewal month next to a yearly subscription.",perMonth:"Monthly",perYear:"Yearly",yearW:"year",name:"Name",cats:"Items",addCat:"New item",monthlyBill:"Monthly bill (start of month)",
+ budgetHint:"Salary and investing are typed per month; Unallocated = salary minus everything planned. Groceries and eating out are what your salary pays; the Up card covers the rest of your food. December 2026 runs from 23 November (when the December salary arrives) to 31 December. Red numbers mean you spent more than planned. A month stays empty until you log an expense in it.",
+ weeklyHint:"Monthly bills (rent, gym, phone, subscriptions, travel savings, family support, credit card, charity, investing) count on the 1st of the month; the other items are spread over the days of the month.",
+ st:["To do","In progress","Done"],bst:["To read","Reading","Finished"],addTask:"New task",progress:"Progress",allMonths:"Whole year",deadline:"Deadline and milestones",status:"Status",notes:"Notes",goal:"Goal",
+ habit:"Habit",target:"Target (days)",done:"Done",rate:"Rate",addHabit:"New habit",month:"Month",
+ gymTargets:"Final targets (December 2027)",weight:"Weight (kg)",fat:"Body fat %",muscle:"Muscle (kg)",coach:"Coach's notes",fatKg:"Fat (kg)",muscleGap:"Muscle gap",fatGap:"Fat gap",muscleChg:"Muscle change",
+ gymHint:"Type the targets after you talk to the coach; the monthly plan spreads evenly from your November 2026 scan. Green = on plan or ahead.",lifts:"Lift weights (kg)",exercise:"Exercise",start:"Start",inc:"Monthly increase",latest:"Latest",gain:"Gain",addLift:"New exercise",
+ entitle:"2027 entitlement",carried:"Carried over from 2026",available:"Available",period:"Period",daysOff:"Days off",fromBal:"From balance",comp:"Compensation",booked:"Booked",remaining:"Remaining balance",lightTitle:"Workload around vacations",before:"Before",during:"During",after:"After",
+ item:"Item",price:"Price",buyMonth:"Purchase month",bought:"Bought",actualPrice:"Actual price",addItem:"New item",savings:"Savings balance",monthlySave:"Monthly savings",buys:"Purchases",balance:"Balance",
+ book:"Book",pages:"Pages",learned:"3 things I learned",tried:"Experiment I tried",day:"Day",morning:"Morning and work",evening:"After work",everyDay:"Every day",
+ bkTitle:"Excel backup",autoOn:"Auto-save to your Excel file is on",autoOff:"Auto-save is paused",autoNone:"No Excel file linked",
+ linkFile:"Choose an Excel file for auto-save",resume:"Resume auto-save",downloadX:"Download an Excel copy now",importX:"Restore from an Excel backup",lastBk:"Last backup",never:"never",
+ bkHint1:"All your data is stored on this device, inside the app. Nothing goes to the internet.",
+ bkHint2:"Link an Excel file once and the app saves every change into it. After you reopen the app, press 'Resume auto-save' once.",
+ bkHint3:"The file has readable tabs (expenses, weeks, budget, tasks...) and a _backup tab the app restores from. Edits made inside Excel do not come back into the app.",
+ noFs:"This browser cannot auto-save into a file. Use Chrome or Edge, or download a copy every week.",
+ fileOpen:"Could not save into the Excel file. If it is open in Excel, close it.",saved:"Saved",restored:"Data restored from the backup",badFile:"This file is not a backup from the app.",confirmImport:"This replaces all your current data with this backup. Continue?",
+ reset:"Erase everything and go back to the original plan",confirmReset:"Are you sure? Everything you logged will be erased.",remind:"It has been more than a week since your last backup.",backupNow:"Back up now",
+ lang2:"Language",del:"Delete",ofTotal:"of",investing:"Investing (monthly order)",custom:"Custom item",weekPlanNote:"The plan here comes from the Budget page.",sheetHint:"Scroll the table sideways to see every week.",
+ trips:"Trips",tripSpend:"Travel (spending on a trip)",newTrip:"New trip",trip:"Trip",savedSoFar:"Transferred to the travel pot",plannedSoFar:"Planned so far",transferredM:"Transferred",spentTrips:"Spent on trips",potBalance:"Travel pot balance",plannedBudgets:"Trip budgets this year",savingsYear:"Travel savings this year",
+ from:"From",to:"To",tripBudget:"Budget",leftT:"Left",unassigned:"Not linked to a trip",potTimeline:"Travel pot by month",savedM:"Planned saving",budgetsM:"Trip budgets",plannedBal:"Planned balance",spentM:"Spent",actualBal:"Actual balance",addTrip:"Add trip",perTrip:"Spent per trip",
+ tripsHint:"Two kinds of travel entries. (1) Each month, when you move money into your travel savings, log it as an expense under 'Travel savings' (for example 390 € on the 1st): that fills the pot. (2) When you travel, log what you spend under 'Travel (spending on a trip)' and pick the trip: that empties the pot and counts against the trip's budget, not against the monthly budget. If you don't log a month's transfer, the planned amount is counted as transferred once the month starts (marked Automatic).",
+ savedNote:"planned transfers up to",days:"Days",habitDaysHint:"Click the letters to choose the days a habit is for. The target counts those days in the month; other days are greyed out.",
+ fromMonth:"From month",applySal:"Apply to this month and after",unallocNote:"Not assigned yet:",
+ salHint:"Your salary can change month to month: type it in the Salary row on the Plan table, or apply one amount from a month onward. The plan stays fixed; anything extra shows as Unallocated (green) until you decide where it goes, and a shortfall shows in red.",
+ typeOrPick:"Type anything or pick",addedFromLog:"Added from expenses",addedPurchase:"Added to your purchases",otherPurch:"Other purchases (not in the plan)",dlTitle:"Dropdown lists",dlEmpty:"Nothing in this list yet. Add the first one below.",dlHint:"These are the choices under 'Type' when you log an expense in this item. Rename one here and your past expenses follow; delete one and past expenses keep their text. Pick another item above to give it its own list.",dlHintP:"Your own purchases (not in the plan). They show up when you log a Purchase. Planned items (laptop, phone...) are edited on the Purchases page.",dlDelUsed:"Some expenses use this. They will show 'No type chosen'. Delete anyway?",dlDup:"That name is already in the list",noneType:"— no type —",typeNew:"Type the new one",autoOffWarn:"Auto-save to your Excel file is paused, so what you log now is not in the file yet. Press Resume once to turn it back on.",autoNoneWarn:"Your expenses are not being saved to an Excel file yet. Choose a file once and every change is saved into it by itself.",notBacked:"not in your Excel file yet",paidPlx:"Paid with Up",plxTitle:"Up card",plxMonthly:"Loaded each month",plxStart:"Starting balance",plxLoaded:"Loaded",plxWeek:"Paid with Up (not from salary)",plxRow:"Up card (food, not from salary)",plxHint:"Tick 'Paid with Up' when you log groceries or eating out paid with the card. Those amounts don't count against your salary budget or your extra cash; they come off this balance. Each month adds the amount above, and what you don't use carries over.",monthHint:"Plan, actual and difference for the whole month. Rent, subscriptions (gym and phone included) and credit card are counted automatically from the first day of the month, so their actual always equals the plan. 'Left in your account' = salary minus what you spent from it minus what you invested, so log your investing and travel transfers too. Trip spending comes out of the travel pot and Up payments off the card, so their lines don't count in the totals.",totalOut:"Total out (spending + investing)",outLabel:"out of your salary (spending + investing)",secDaily:"Everyday + investing",soFarShort:"So far",secTravel:"Travel",secPots:"Clothes and big purchases",pending:"pending",assumed:"assumed",invDiff:"Not invested (+) / extra (−)",plannedTransfer:"Planned transfer",keptOut:"Kept outside the pot (+)",tripLeft:"Left from trip budgets",clothesPot:"Clothes pot",bigPot:"Big purchases pot",savedC:"Saved",staysPot:"(stays in the big purchases pot)",cashAvailSub:"from months that have ended",cashMonthSub:"estimate until the month ends",
+ travelHint:"Transfer less than planned and the difference stays in your account (+); transfer more and the pot grows (−). Until a month ends, a transfer you haven't logged is assumed done (so the pot doesn't look empty); once it ends, an unlogged transfer counts as 0. What you don't spend of a trip's budget stays in the pot.",
+ potsHint:"What you don't spend on clothes, or on the planned big purchases (laptop, phone...), stays in its pot for later. Buying a planned item for less than its price leaves the difference in the pot.",myplan:"My plan",goals2027:"Goals for 2027",clickHide:"click to hide",weekHabits:"Habits",monthTasks:"Tasks",dailyH:"Daily",weeklyH:"Weekly",monthlyH:"Monthly",perWeekS:"a week",perMonthS:"a month",noGoal:"— goal —",otherTasks:"Other",noTasks:"No tasks this month.",fullGrid:"Full month grid and editing habits",
+ planHabitHint:"Grey days are days a habit isn't for. Weekly and monthly habits can be ticked on any day. The last column is the month so far.",bodyScan:"Body scans",wChg:"Weight change",fatChg:"Fat change (kg)",sinceFirst:"since",noChangeYet:"Changes show up from your second scan.",noLifts:"Type your lift weights on the Log tab and a chart for each exercise shows up here.",
+ gymHint2:"Type your scan each month. Changes compare with the month before: more muscle and less fat show in green.",gymChartsHint:"Hover a point or a bar to see the number.",workoutsTab:"Workouts",exProgress:"Weights per exercise",nextUp:"next",setsReps:"Sets × reps",lastTime:"Last time",todayKg:"This session (kg)",gainStart:"Gain since start",pauseEx:"Pause",notNow:"Not doing now",bringBack:"Bring back",saveSession:"Save session",
+ saveHint:"Type only what you lifted. Empty boxes are skipped; the grey number is last time's weight.",history:"History",noSessions:"No sessions yet.",historyHint:"The last 6 sessions of this day. × deletes a whole session.",sessionSaved:"Session saved",nothingSaved:"Nothing to save: type at least one weight",
+ confirmDelEx:"Delete this exercise and all its logged weights?",confirmDelSession:"Delete all weights logged for this day on this date?",travel:"Travel",leaveLeft:"Leave days left",of:"of",daysW:"days",daysLeftW:"remote days left",leaveTitle:"Leave",clickOpen:"click to open",tripsShort:"Log trip spending under 'Travel (spending on a trip)' and pick the trip.",last8:"last 8 weeks",soFarM:"so far",noWeek:"No weekly plan yet.",noProgram:"No workout program yet. Restore your backup to bring it in.",iosBackup:"On iPhone: tap 'Download an Excel copy now' once a week and send the file to your laptop (LocalSend or AirDrop). On the laptop, open the app and use 'Restore from an Excel backup'.",oldBackup:"This backup is from an older version. Open it in the laptop app first, then back up again from the laptop and use that file here.",spentTripsRow:"Spent on trips (from the travel pot)",flowSpent:"Spent from salary",flowInvested:"Invested",flowLeft:"Left in your account",purchPot:"Purchases pot",potsNow:"(balances today)",noTxM:"No expenses logged this month.",noOther:"Nothing yet. When you log a Purchase, choose '+ Something new' and type what it was.",autoHint:"Rent, subscriptions (gym and phone included) and credit card are counted automatically from the first day of each month, so you don't log them. If one changes, update its plan on the Budget page.",autoChip:"Automatic",choose:"— choose —",plannedP:"Planned",otherP:"Your other purchases",somethingNew:"Something new (type it)",whatBought:"What did you buy?",whichPurchase:"Which purchase",newPurchase:"New purchase",perPurchase:"Purchases by item",fromLog:"From your logged expenses",purchHint:"When you log an expense under 'Purchases', pick one of the planned items (its actual price and 'Bought' fill in by themselves) or choose '+ Something new' and type what it was (pharmacy, Amazon, an online order...). New things show up under 'Other purchases' below, in the charts and in the Excel backup. Everything comes out of the same Purchases pot, which gets 50 € a month extra for these.",
+ wfaTitle:"Work from anywhere",wfaPerYear:"Days a year",wfaUsed:"Planned",wfaLeft:"Left",wfaWhat:"Where / when",wfaHint:"Remote-work days don't use leave. List where you plan to use them so you can see what's left.",
+ cash:"Extra cash",cashBal:"Extra cash available",cashMonth:"This month so far",deals:"Saved on deals",dailyPlan:"Everyday plan",dailyAct:"Everyday spent",underOver:"Under (+) / over (−)",cashTot:"Extra cash",statusC:"Status",counted:"Counted",soFar:"So far (counts when the month ends)",noDataM:"No expenses logged",cashUses:"What you did with it",cashWhat:"What (e.g. moved to investing)",earned:"Earned so far",usedC:"Used",dealsLeft:"Left over from deals",
+ cashHint:"Extra cash is salary money you didn't use. Everyday items (groceries, eating out, French, hobbies, and the 50 € a month for small purchases): spending under plan adds to it, over plan takes from it. Investing: once the month ends, whatever you invested under plan counts here (if you logged no investing at all, the whole plan counts), and investing more than planned takes from it. Fixed bills (rent, subscriptions, credit card) are automatic; they, charity and family support (which you log yourself) never count. Up, travel, clothes and big purchases have their own balances. A month counts once it ends.",
+ logTab:"Log",chartsTab:"Charts",monthly:"Monthly",weekly:"Weekly",period:"Period",allYear:"Dec 2026 to Dec 2027",whereMoney:"Where your variable money goes",byType:"by type",
+ sub:"Type",newSub:"New type",subcats:"Types inside an item",addSubcat:"Add type",unspecified:"No type chosen",noData:"Nothing logged for this period yet.",
+ avgMonth:"Average per month",vsPlan:"Vs plan",underPlan:"under plan",overPlan:"over plan",legendSpent:"Spent",legendPlan:"Plan",
+ chartsHint:"Fixed bills (rent, gym, phone, subscriptions, travel savings, family support, French lessons, credit card, charity) are left out because they don't change. Trips show what you really spent while travelling. Weekly shows the last 8 weeks, or the weeks of the month you pick in Period. Hover a bar to see the numbers.",
+ subcatHint:"Types show up as a second dropdown when you log an expense in that item, and they get their own chart."}
+};
+let S=null, ui={page:"home",week:null,tmonth:null,bview:"plan",hmonth:null};
+const L=k=>I[S.lang][k]??k;
+const tx=v=>v==null?"":(typeof v==="string"||typeof v==="number")?String(v):(v[S.lang]??v.ar??v.en??"");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>(n===""||n==null||isNaN(n))?"":Math.round(n).toLocaleString("en-US");
+const fmt1=n=>(n===""||n==null||isNaN(n))?"":(Math.round(n*10)/10).toLocaleString("en-US",{maximumFractionDigits:1});
+const num=v=>{if(v===""||v==null)return "";const n=parseFloat(String(v).replace(",","."));return isNaN(n)?"":n};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parse(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+const ym=s=>s.slice(0,7);
+const PLAN_START="2026-11-23";
+const mkey=s=>(s>=PLAN_START&&s<"2026-12-01")?"2026-12":s.slice(0,7);
+const mDays=mi=>mi===0?39:daysIn(MK[mi]);
+const daysIn=key=>{const [y,m]=key.split("-").map(Number);return new Date(y,m,0).getDate()};
+function mLabel(key,short){const [y,m]=key.split("-").map(Number);return MN[S.lang][m-1]+(short?" "+String(y).slice(2):" "+y)}
+function dLabel(d){return d.getDate()+" "+MN[S.lang][d.getMonth()]}
+function todayStr(){return iso(new Date())}
+function weekIndexOf(dateStr){const d=parse(dateStr);const i=Math.floor((d-WEEK0)/864e5/7);return i}
+function curWeek(){const i=weekIndexOf(todayStr());return Math.max(0,Math.min(WEEKS.length-1,i))}
+function curMonthIdx(){const i=MK.indexOf(mkey(todayStr()));return i<0?(todayStr()<MK[0]?0:MK.length-1):i}
+
+/* ---------------- state ---------------- */
+function initialState(){
+  const D=SEED;let n=1;const nid=()=>"s"+(n++);
+  return {v:"1.0",lang:"en",salary:0,
+    cats:D.categories.map(c=>({id:c.id,name:c.name,monthly:c.monthly,plan:c.plan.slice(),custom:false})),
+    investName:D.investName,
+    subs:[],trips:defaultTrips(),
+    tx:[],pluxee:{monthly:0,start:0},
+    tasks:D.tasks.map(t=>({id:nid(),m:t.m,text:t.text,st:0,note:""})),
+    goals:D.goals.map(g=>({id:nid(),text:g.text,deadline:g.deadline,st:0,note:""})),
+    habits:D.habits.map(h=>({id:nid(),name:h.name,target:h.target})),checks:{},
+    gym:{target:{w:"",f:"",m:"",notes:""},act:{},lifts:D.lifts.map(x=>({id:nid(),name:x,start:"",inc:"",vals:{}}))},
+    vac:{entitle:26,carried:4,rows:D.vacation.map((r,i)=>Object.assign({},r,{id:nid(),start:VSTART[i],booked:false}))},
+    purchases:D.purchases.map(p=>({id:nid(),name:p.name,price:p.price,month:p.month,timing:p.timing,bought:false,actual:""})),
+    weekPlan:(D.weekPlan||[]).map(r=>r.slice()),
+    books:D.books.map(b=>({id:nid(),month:b.month,title:b.title,pages:b.pages,st:0,learned:"",tried:""}))};
+}
+function migrate(st){const d=initialState();for(const k of Object.keys(d))if(st[k]===undefined)st[k]=d[k];st.gym=Object.assign({},d.gym,st.gym||{});for(const c of st.cats){if(c.id==="activities"&&!c.subs)c.subs=DEFAULT_SUBS.slice()}
+  const ver=parseFloat(st.v)||1.0;
+  if(!st.gym.wlog)st.gym.wlog=[];
+  if(!st.weekPlan)st.weekPlan=[];
+  if(!st.gym.program)st.gym.program=[];
+  if(!st.pluxee)st.pluxee={monthly:0,start:0};
+  if(!st.cashUses)st.cashUses=[];
+  if(!st.vac.wfa)st.vac.wfa={total:20,uses:[]};
+  if(!st.salaryM){const sal=+st.salary||0;
+    st.salaryM=MK.map(()=>sal);st.investPlan=MK.map((k,i)=>(x=>Math.ceil(x-1e-9))(sal-st.cats.reduce((a,c)=>a+(c.id==="subscriptions"?subsTotal(i,st.subs):(+c.plan[i]||0)),0)))}
+  for(const h of st.habits)if(!h.days)h.days=[0,1,2,3,4,5,6];
+  if(!st.trips)st.trips=defaultTrips();st.vac=Object.assign({},d.vac,st.vac||{});st.lang="en";st.v=APP_VERSION;return st}
+function defaultTrips(){return [].map(([name,start,end,budget])=>({id:uid(),name,start,end,budget}))}
+function tripForDate(st,d){const t=(st.trips||[]).find(t=>d>=t.start&&d<=t.end);return t?t.id:""}
+function tripName(id){const t=S.trips.find(t=>t.id===id);return t?t.name:""}
+function load(){try{const s=localStorage.getItem(STORE);if(s)return migrate(JSON.parse(s))}catch(e){}return migrate(initialState())}
+function save(){_auto=null;try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}queueAutosave()}
+
+/* ---------------- calculations ---------------- */
+const subFor=(x,mi)=>x.cycle==="yearly"?((+x.month===+MK[mi].slice(5))?(+x.amount||0):0):(+x.amount||0);
+const subsTotal=(mi=curMonthIdx(),list=S.subs)=>list.reduce((a,x)=>a+subFor(x,mi),0);
+const subsMonthly=()=>S.subs.filter(x=>x.cycle!=="yearly").reduce((a,x)=>a+(+x.amount||0),0);
+const catById=id=>S.cats.find(c=>c.id===id);
+function planFor(c,mi){if(mi<0)return 0;if(c.id==="subscriptions")return subsTotal(mi);return +c.plan[mi]||0}
+function investPlan(mi){return +S.investPlan[mi]||0}
+function salaryOf(mi){return +S.salaryM[mi]||0}
+function unalloc(mi){const u=salaryOf(mi)-investPlan(mi)-S.cats.reduce((a,c)=>a+planFor(c,mi),0);return Math.abs(u)<1?0:u}
+function catPlan(id,mi){if(id==="trip")return 0;return id==="investing"?investPlan(mi):planFor(catById(id),mi)}
+function isMonthly(id){return id==="investing"||!!(catById(id)||{}).monthly}
+function dayPlan(id,d){const key=mkey(iso(d));const mi=MK.indexOf(key);if(mi<0)return 0;const p=catPlan(id,mi);return isMonthly(id)?((mi===0?iso(d)===PLAN_START:d.getDate()===1)?p:0):p/mDays(mi)}
+function rangePlan(id,from,days){let s=0;for(let i=0;i<days;i++)s+=dayPlan(id,addDays(from,i));return s}
+let _auto=null;
+function autoTx(){if(_auto)return _auto;const cur=mkey(todayStr());const out=[];MK.forEach((k,i)=>{if(k>cur)return;for(const id of AUTO_IDS){if(!catById(id))continue;if(S.tx.some(t=>t.cat===id&&mkey(t.date)===k))continue;const a=catPlan(id,i);if(a)out.push({id:"auto_"+id+"_"+k,date:i===0?PLAN_START:k+"-01",cat:id,sub:"",amount:a,note:"",auto:true})}});return _auto=out}
+const allTx=()=>S.tx.concat(autoTx());
+const hasLogs=mi=>S.tx.some(t=>mkey(t.date)===MK[mi]);
+function txIn(from,to,real){const a=iso(from),b=iso(to);return (real?S.tx:allTx()).filter(t=>t.date>=a&&t.date<=b)}
+function sumTx(list,id){return list.filter(t=>t.cat===id&&!t.plx).reduce((a,t)=>a+(+t.amount||0),0)}
+function monthTx(mi){return allTx().filter(t=>mkey(t.date)===MK[mi])}
+const spendIds=()=>S.cats.map(c=>c.id);
+const allIds=()=>spendIds().concat(["trip","investing"]);
+function catName(id){if(id==="trip")return L("tripSpend");return id==="investing"?L("investing"):tx((catById(id)||{}).name||id)}
+
+/* ---------------- pluxee ---------------- */
+const plxSum=list=>list.filter(t=>t.plx).reduce((a,t)=>a+(+t.amount||0),0);
+function pluxeeRows(){const cur=mkey(todayStr());let bal=+S.pluxee.start||0;return MK.map((k,i)=>{const load=k<=cur?(+S.pluxee.monthly||0):0;const spent=plxSum(S.tx.filter(t=>mkey(t.date)===k));bal+=load-spent;return {k,load,spent,bal}})}
+const pluxeeBalance=()=>{const r=pluxeeRows();return r[r.length-1].bal};
+function pluxeeCard(){const rows=pluxeeRows();const cur=mkey(todayStr());
+  const tr=rows.filter(r=>r.k<=cur||r.spent).map(r=>`<tr><td>${mLabel(r.k)}</td><td class="n">${fmt1(r.load)}</td><td class="n">${r.spent?fmt1(r.spent):""}</td><td class="n ${r.bal<0?"bad":""}"><b>${fmt1(r.bal)}</b></td></tr>`).join("");
+  return `<div class="card"><h2>${L("plxTitle")} · ${fmt1(pluxeeBalance())} €</h2><div class="row" style="margin-bottom:10px"><label class="small muted">${L("plxMonthly")}<br><input class="num s" value="${S.pluxee.monthly}" data-change="plxf" data-f="monthly" inputmode="decimal"></label><label class="small muted">${L("plxStart")}<br><input class="num s" value="${S.pluxee.start}" data-change="plxf" data-f="start" inputmode="decimal"></label></div>
+   <table class="t"><tr><th>${L("month")}</th><th class="n">${L("plxLoaded")}</th><th class="n">${L("spentM")}</th><th class="n">${L("balance")}</th></tr>${tr}</table><div class="hint">${L("plxHint")}</div></div>`}
+function monthFlow(mi){const ml=monthTx(mi);const spent=spendIds().reduce((a,id)=>a+sumTx(ml,id),0);const inv=sumTx(ml,"investing");const sal=salaryOf(mi);return {sal,spent,inv,left:sal-spent-inv}}
+function tripMonth(mi){const k=MK[mi];return {bud:S.trips.filter(t=>mkey(t.start)===k).reduce((a,t)=>a+(+t.budget||0),0),sp:S.tx.filter(t=>t.cat==="trip"&&mkey(t.date)===k).reduce((a,t)=>a+(+t.amount||0),0)}}
+/* ---------------- extra cash & pots ---------------- */
+const POT_IDS=new Set(["travel","bigPurchases","clothes"]);
+const dailyIds=()=>spendIds().filter(id=>!POT_IDS.has(id)&&!AUTO_IDS.has(id)&&!NOCASH.has(id));
+const loggedOfP=id=>S.tx.filter(t=>t.cat==="bigPurchases"&&t.sub===id).reduce((a,t)=>a+(+t.amount||0),0);
+function purchActual(p){const lg=loggedOfP(p.id);if(lg>0)return lg;return (p.actual===""||p.actual==null)?null:+p.actual}
+const plannedP=()=>S.purchases.filter(x=>!x.extra);
+const otherPurchTx=()=>S.tx.filter(t=>t.cat==="bigPurchases"&&!plannedP().some(x=>x.id===t.sub)).sort((a,b)=>a.date<b.date?-1:1);
+const dealOf=p=>{if(p.extra)return 0;const a=purchActual(p);return (a==null||!(+p.price))?0:(+p.price-a)};
+const dealsSaved=()=>S.purchases.reduce((a,p)=>a+dealOf(p),0);
+function dealsByMonth(mi){if(!MK[mi].startsWith("2027"))return 0;const m=+MK[mi].slice(5);return S.purchases.filter(p=>+p.month===m).reduce((a,p)=>a+dealOf(p),0)}
+const monthDone=mi=>MK[mi]<mkey(todayStr());
+const smallP=mi=>{const bp=catById("bigPurchases");return bp?Math.min(50,planFor(bp,mi)):0};
+const smallSpent=mi=>otherPurchTx().filter(t=>mkey(t.date)===MK[mi]).reduce((a,t)=>a+(+t.amount||0),0);
+function cashRow(mi){const l=monthTx(mi);const has=hasLogs(mi);const ids=dailyIds();
+  const plan=ids.reduce((a,id)=>a+catPlan(id,mi),0)+smallP(mi);
+  const act=ids.reduce((a,id)=>a+sumTx(l,id),0)+smallSpent(mi);
+  const under=ids.reduce((a,id)=>{const s=sumTx(l,id);if(isMonthly(id)&&s===0)return a;return a+catPlan(id,mi)-s},0)+smallP(mi)-smallSpent(mi);
+  const done=monthDone(mi),ip=investPlan(mi),ia=sumTx(l,"investing");
+  const r={has,plan,act,under:has?under:0,ip,ia,inv:(has&&done)?ip-ia:0,un:has?unalloc(mi):0,done};r.total=r.under+r.inv+r.un;r.counts=done&&has;return r}
+function cashEarned(){return MK.reduce((a,k,i)=>{const r=cashRow(i);return a+(r.counts?r.total:0)},0)}
+function clothesPot(){const c=catById("clothes");let bal=0;return MK.map((k,i)=>{const save=c?planFor(c,i):0;const sp=sumTx(monthTx(i),"clothes");bal+=save-sp;return {k,save,sp,bal}})}
+const cashUsed=()=>(S.cashUses||[]).reduce((a,u)=>a+(+u.amount||0),0);
+const cashBalance=()=>cashEarned()-cashUsed();
+function purchPotRows(){const bp=catById("bigPurchases");let bal=0;return MK.map((k,i)=>{const save=(bp?planFor(bp,i):0)-smallP(i);const m=k.startsWith("2027")?+k.slice(5):0;
+  const buy=plannedP().filter(p=>+p.month===m).reduce((a,p)=>{const x=purchActual(p);return a+(x==null?(+p.price||0):x)},0);
+  bal+=save-buy;return {m:mLabel(k),save,buy,bal}})}
+function travelPot(){const tr=catById("travel");const tt=S.tx.filter(t=>t.cat==="trip");const trf=S.tx.filter(t=>t.cat==="travel");const curK=mkey(todayStr());let cs=0,cb=0,ca=0,ct=0;
+  const rows=MK.map((k,i)=>{const s=tr?planFor(tr,i):0;const bud=S.trips.filter(t=>mkey(t.start)===k).reduce((a,t)=>a+(+t.budget||0),0);const sp=tt.filter(t=>mkey(t.date)===k).reduce((a,t)=>a+(+t.amount||0),0);
+    const lg=trf.filter(t=>mkey(t.date)===k).reduce((a,t)=>a+(+t.amount||0),0);const tfAuto=!lg&&k===curK&&s>0;const tf=lg||(tfAuto?s:0);cs+=s;cb+=bud;ca+=sp;ct+=tf;return {k,s,bud,pbal:cs-cb,tf,tfAuto,sp,abal:ct-ca}});
+  return {rows,transferred:ct,spent:ca,balance:ct-ca}}
+/* ---------------- render ---------------- */
+const NAV=[["home","⌂"],["expenses","€"],["budget","▦"],["cash","◈"],["myplan","✓"],["gym","↑"],["travel","✈"],["books","❏"],["week","☰"],["backup","⇩"]];
+function render(){_auto=null;
+  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";document.title=L("app");
+  const navEl=document.getElementById("nav");const ns=navEl.scrollLeft;
+  document.getElementById("nav").innerHTML=`<div class="brand">${L("app")}</div>`+NAV.map(([k,ic])=>`<button data-click="go" data-p="${k}" class="${ui.page===k?"on":""}"><span class="ic">${ic}</span>${L(k)}</button>`).join("");
+  navEl.scrollLeft=ns;
+  const keep={};document.querySelectorAll("[data-keep]").forEach(e=>keep[e.dataset.keep]=e.scrollLeft);
+  const y=window.scrollY;
+  document.getElementById("main").innerHTML=header()+(P[ui.page]||P.home)();
+  document.querySelectorAll("[data-keep]").forEach(e=>{if(keep[e.dataset.keep]!=null)e.scrollLeft=keep[e.dataset.keep]});
+  window.scrollTo(0,y);
+}
+function header(){
+  const st=fsState();
+  const cls=st==="on"?"ok":st==="off"?"warn":"";
+  let label=st==="on"?L("autoOn"):st==="off"?L("autoOff"):L("autoNone");
+  if(!("showSaveFilePicker" in window)){const lb=+localStorage.getItem("plan2027_lastBackup")||0;const old=!lb||Date.now()-lb>7*864e5;
+    return `<div class="top"><h1>${L(ui.page)}</h1><div class="row"><span class="pill ${old?"warn":"ok"}" data-click="go" data-p="backup">● ${L("lastBk")}: ${lb?new Date(lb).toLocaleDateString("en-GB"):L("never")}</span></div></div>`+reminderBanner()}
+  return `<div class="top"><h1>${L(ui.page)}</h1><div class="row"><span class="pill ${cls}" data-click="go" data-p="backup">● ${label}</span></div></div>`+reminderBanner();
+}
+function reminderBanner(){
+  if(ui.page!=="home"&&ui.page!=="expenses")return "";
+  const st=fsState();const can="showSaveFilePicker" in window;
+  if(st==="off")return `<div class="banner"><span>${L("autoOffWarn")}</span><button class="btn sm primary" data-click="resume">${L("resume")}</button></div>`;
+  if(st==="none"&&can)return `<div class="banner"><span>${L("autoNoneWarn")}</span><button class="btn sm primary" data-click="link">${L("linkFile")}</button></div>`;
+  if(st==="on")return "";
+  const last=localStorage.getItem("plan2027_lastBackup");
+  if(S.tx.length&&(!last||Date.now()-(+last)>7*864e5))return `<div class="banner"><span>${L("remind")}</span><button class="btn sm" data-click="download">${L("backupNow")}</button></div>`;
+  return "";
+}
+function catOptions(sel,forAdd){return (forAdd?["investing"].concat(allIds().filter(x=>x!=="investing")):allIds()).filter(id=>!forAdd||!AUTO_IDS.has(id)).map(id=>`<option value="${id}" ${id===sel?"selected":""}>${esc(catName(id))}</option>`).join("")}
+const subLabel=c=>c==="trip"?"trip":c==="bigPurchases"?"whichPurchase":"sub";
+const purchName=id=>{const x=S.purchases.find(p=>p.id===id);return x?tx(x.name):(id||"")};
+const hasTypes=c=>c==="trip"||c==="bigPurchases"||subList(c).length>0;
+function purchPick(){const pl=S.purchases.filter(x=>!x.extra),ex=S.purchases.filter(x=>x.extra);const o=x=>`<option value="${x.id}">${esc(tx(x.name))}</option>`;
+  return `<option value="">${L("choose")}</option>`+(pl.length?`<optgroup label="${L("plannedP")}">${pl.map(o).join("")}</optgroup>`:"")+(ex.length?`<optgroup label="${L("otherP")}">${ex.map(o).join("")}</optgroup>`:"")+`<option value="__new">+ ${L("somethingNew")}</option>`}
+function subControl(cat,date){
+  if(cat==="bigPurchases")return `<select name="sub" data-change="qaPsel" required>${purchPick()}</select><input name="subnew" placeholder="${L("whatBought")}" autocomplete="off" style="display:none;min-width:170px;margin-top:3px">`;
+  if(cat==="trip")return `<select name="sub" data-change="qaSub">${subOptions(cat,tripForDate(S,date||todayStr()))}</select>`;
+  const opts=subList(cat).map(([v,lab])=>`<option value="${esc(v)}">${esc(lab)}</option>`).join("");
+  return `<select name="sub" data-change="qaPsel"><option value="">${L("noneType")}</option>${opts}<option value="__new">+ ${L("somethingNew")}</option></select><input name="subnew" placeholder="${L("typeNew")}" autocomplete="off" style="display:none;min-width:170px;margin-top:3px">`;
+}
+function subList(catId){if(catId==="trip")return S.trips.map(t=>[t.id,t.name]);if(catId==="bigPurchases")return S.purchases.map(p=>[p.id,tx(p.name)]);const c=catById(catId);return c&&c.subs?c.subs.map(s=>[s,s]):[]}
+function subOptions(catId,sel,noNew){const l=subList(catId);if(!l.length&&catId!=="trip"&&catId!=="bigPurchases")return "";return `<option value="">—</option>`+l.map(([v,lab])=>`<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(lab)}</option>`).join("")+(sel&&!l.some(x=>x[0]===sel)?`<option value="${esc(sel)}" selected>${esc(sel)}</option>`:"")+(noNew?"":`<option value="__new">+ ${L(catId==="trip"?"newTrip":catId==="bigPurchases"?"newPurchase":"newSub")}</option>`)}
+function quickAdd(){
+  const last=(ui.lastCat&&!AUTO_IDS.has(ui.lastCat))?ui.lastCat:"groceries";
+  return `<form class="form" data-submit="addTx">
+   <label>${L("date")}<input type="date" name="date" value="${ui.lastDate||todayStr()}" required></label>
+   <label>${L("cat")}<select name="cat" data-change="qaCat">${catOptions(last,true)}</select></label>
+   <label data-sublabel style="${hasTypes(last)?"":"display:none"}"><span>${L(subLabel(last))}</span>${hasTypes(last)?subControl(last,ui.lastDate):""}</label>
+   <label>${L("amount")}<input class="num" name="amount" inputmode="decimal" required autocomplete="off"></label>
+   <label data-plx style="flex-direction:row;align-items:center;gap:6px;color:var(--ink);padding-bottom:8px;${PLX_IDS.has(last)?"":"display:none"}"><input type="checkbox" name="plx" ${ui.lastPlx?"checked":""}> ${L("paidPlx")}</label>
+   <label style="flex:1;min-width:140px">${L("note")}<input name="note" class="wide" autocomplete="off"></label>
+   <button class="btn primary">${L("add")}</button></form><div class="hint">${L("autoHint")}</div>`;
+}
+function invCell(v){if(v===""||v==null)return `<td class="n"></td>`;return `<td class="n ${v>0.5?"bad":v<-0.5?"good":""}">${fmt(v)}</td>`}
+function diffCell(v){if(v===""||v==null)return `<td class="n"></td>`;return `<td class="n ${v<0?"bad":v>0?"good":""}">${fmt(v)}</td>`}
+function pbar(val,max){const p=max>0?Math.min(100,val/max*100):0;return `<div class="bar ${val>max&&max>0?"over":""}"><i style="width:${p}%"></i></div>`}
+
+function dlCard(){const c=ui.dlCat||"hobbies";const isP=c==="bigPurchases";
+  const items=isP?S.purchases.filter(x=>x.extra).map(x=>({k:x.id,v:tx(x.name)})):((catById(c)||{}).subs||[]).map((s,i)=>({k:String(i),v:s}));
+  const sel=`<select data-change="dlCat">${S.cats.filter(x=>!AUTO_IDS.has(x.id)).map(x=>`<option value="${x.id}" ${x.id===c?"selected":""}>${esc(tx(x.name))}</option>`).join("")}</select>`;
+  const rows=items.map(it=>`<tr><td><input value="${esc(it.v)}" data-change="dlRen" data-k="${esc(it.k)}" style="width:100%;min-width:200px"></td><td><button class="x" title="${L("del")}" data-click="dlDel" data-k="${esc(it.k)}">×</button></td></tr>`).join("");
+  return `<div class="card"><h2>${L("dlTitle")}</h2><div class="row" style="margin-bottom:8px"><span class="muted small">${L("cat")}</span>${sel}</div>${rows?`<table class="t">${rows}</table>`:`<div class="muted small">${L("dlEmpty")}</div>`}
+   <form class="form" data-submit="dlAdd" style="margin-top:10px"><input name="name" placeholder="${L("newSub")}" required><button class="btn sm">${L("add")}</button></form><div class="hint">${isP?L("dlHintP"):L("dlHint")}</div></div>`}
+const GROUPS=[];
+const gEn=g=>typeof g.text==="string"?g.text:((g.text&&g.text.en)||"");
+function goalGroup(g){if(g.group)return g.group;const e=gEn(g);for(const [n,re] of GROUPS)if(re.test(e))return n;return "Other"}
+const TG=[];
+function taskGoal(t){if(t.goal!==undefined)return S.goals.some(g=>g.id===t.goal)?t.goal:"";const e=typeof t.text==="string"?t.text:((t.text&&t.text.en)||"");
+  for(const [re,gre] of TG)if(re.test(e)){const g=S.goals.find(g=>gre.test(gEn(g)));if(g)return g.id}return ""}
+const P={};
+P.home=function(){
+  const wi=curWeek(),w=WEEKS[wi],we=addDays(w,6);
+  const wl=txIn(w,we);const wSpent=spendIds().reduce((a,id)=>a+sumTx(wl,id),0);const wPlan=spendIds().reduce((a,id)=>a+rangePlan(id,w,7),0);
+  const mi=curMonthIdx();const ml=monthTx(mi);const mSpent=spendIds().reduce((a,id)=>a+sumTx(ml,id),0);const mPlan=spendIds().reduce((a,id)=>a+planFor(catById(id),mi),0);
+  const mInv=sumTx(ml,"investing");
+  const mt=S.tasks.filter(t=>t.m===mi);const mDone=mt.filter(t=>t.st===2).length;
+  const today=todayStr();const nt=S.vac.rows.filter(r=>r.start>=today).sort((a,b)=>a.start<b.start?-1:1)[0];
+  const tKey=ym(today),tDay=+today.slice(8);const hk=S.checks[tKey]||{};
+  return `<div class="grid">
+   <div class="card"><h3>${L("thisMonth")} · ${mLabel(MK[mi])}</h3><div class="big">${fmt(mSpent+mInv)} €</div><div class="muted small">${L("outLabel")}</div><div class="small" style="margin-bottom:4px">${L("flowLeft")}: <b class="${monthFlow(mi).left<0?"bad":"good"}">${fmt1(monthFlow(mi).left)} €</b></div><div class="muted small">${L("plan")} ${fmt(mPlan+investPlan(mi))} · <span class="${mPlan+investPlan(mi)-mSpent-mInv<0?"bad":"good"}">${fmt(Math.abs(mPlan+investPlan(mi)-mSpent-mInv))} ${mPlan+investPlan(mi)-mSpent-mInv<0?L("over"):L("left")}</span> · ${L("spent")} ${fmt(mSpent)} / ${fmt(mPlan)} · ${L("invest")} ${fmt(mInv)} / ${fmt(investPlan(mi))}${Math.round(unalloc(mi))?` · ${L("unalloc")} <b class="${unalloc(mi)<0?"bad":"good"}">${fmt(unalloc(mi))}</b>`:""}</div>${pbar(mSpent+mInv,mPlan+investPlan(mi))}</div>
+   <div class="card"><h3>${L("tasksMonth")}</h3><div class="big">${mDone} / ${mt.length}</div>${pbar(mDone,mt.length)}<div class="hint"><a href="#" data-click="go" data-p="myplan">${L("myplan")} ${S.lang==="ar"?"←":"→"}</a></div></div>
+   <div class="card"><h3>${L("plxTitle")}</h3><div class="big ${pluxeeBalance()<0?"bad":""}">${fmt1(pluxeeBalance())} €</div><div class="muted small">${L("thisMonth")}: ${fmt1(plxSum(monthTx(mi)))} / ${fmt1(+S.pluxee.monthly||0)} €</div></div>
+   <div class="card"><h3>${L("cashBal")}</h3><div class="big ${cashBalance()<0?"bad":""}">${fmt(cashBalance())} €</div><div class="muted small">${L("cashMonth")}: <span class="${cashRow(mi).total<0?"bad":"good"}">${fmt(cashRow(mi).total)} €</span></div><div class="hint"><a href="#" data-click="go" data-p="cash">${L("cash")} →</a></div></div>
+   <div class="card"><h3>${L("nextTrip")}</h3>${nt?`<div class="big">${Math.ceil((parse(nt.start)-parse(today))/864e5)} ${L("daysLeft")}</div><div class="muted small">${esc(tx(nt.plan))} · ${esc(tx(nt.period))}</div>`:""}</div>
+  </div>
+  <div class="card"><h2>${L("quickAdd")}</h2>${quickAdd()}</div>
+  <div class="card"><h2>${L("todayHabits")}</h2>${MK.includes(tKey)||tKey==="2026-11"?`<div class="row">${S.habits.filter(h=>{const f=hFreq(h);if(f==="daily")return h.days.includes(parse(today).getDay())&&today>=HABIT_START;const s=f==="weekly"?weekStats(h,mondayOf(parse(today))):monthStats(h,ym(today));return s.done<s.tg||(hk[h.id]||[]).includes(tDay)}).map(h=>{const on=(hk[h.id]||[]).includes(tDay);return `<label class="pill ${on?"ok":""}"><input type="checkbox" data-change="habit" data-k="${tKey}" data-h="${h.id}" data-d="${tDay}" ${on?"checked":""}> ${esc(tx(h.name))}</label>`}).join("")}</div>`:""}</div>`;
+};
+P.expenses=function(){
+  const et=ui.etab||"log";
+  const etabs=`<div class="tabs">${[["log","logTab"],["charts","chartsTab"],["purchases","purchases"]].map(([k,l])=>`<button class="${et===k?"on":""}" data-click="etab" data-v="${k}">${L(l)}</button>`).join("")}</div>`;
+  if(et==="charts")return etabs+chartsPage();
+  if(et==="purchases")return etabs+P.purchases();
+  return etabs+P.expensesLog();
+};
+P.expensesLog=function(){
+  if(ui.emonth==null)ui.emonth=curMonthIdx();
+  const mi=ui.emonth,ml=monthTx(mi);
+  let rows="",tp=0,ta=0;
+  for(const id of spendIds()){const p=catPlan(id,mi),a=sumTx(ml,id);tp+=p;ta+=a;rows+=`<tr><td>${esc(catName(id))}</td><td class="n">${fmt(p)}</td><td class="n">${fmt(a)}</td>${diffCell(p-a)}</tr>`;
+    if(id==="travel"){const tm=tripMonth(mi);rows+=`<tr><td class="muted">↳ ${L("spentTripsRow")}</td><td class="n muted">${fmt(tm.bud)}</td><td class="n muted">${fmt(tm.sp)}</td>${diffCell(tm.bud-tm.sp)}</tr>`}}
+  const ip=investPlan(mi),ia=sumTx(ml,"investing");
+  rows+=`<tr class="sum"><td>${L("totalSpend")}</td><td class="n">${fmt(tp)}</td><td class="n">${fmt(ta)}</td>${diffCell(tp-ta)}</tr>`;
+  rows+=`<tr><td><b>${L("investing")}</b></td><td class="n"><b>${fmt(ip)}</b></td><td class="n"><b>${fmt(ia)}</b></td>${invCell(ip-ia)}</tr>`;
+  rows+=`<tr class="sum"><td>${L("totalOut")}</td><td class="n">${fmt(tp+ip)}</td><td class="n">${fmt(ta+ia)}</td>${diffCell(tp+ip-ta-ia)}</tr>`;
+  {const px=plxSum(ml);rows+=`<tr><td class="muted">${L("plxWeek")}</td><td class="n muted">${fmt(+S.pluxee.monthly||0)}</td><td class="n muted">${fmt(px)}</td>${diffCell((+S.pluxee.monthly||0)-px)}</tr>`}
+  const list=ml.slice().sort((a,b)=>a.date<b.date?-1:1).map(t=>t.auto?`<tr><td class="muted">${t.date}</td><td class="muted">${esc(catName(t.cat))}</td><td></td><td class="n muted">${(+t.amount).toLocaleString("en-US",{maximumFractionDigits:2})}</td><td></td><td><span class="chip">${L("autoChip")}</span></td><td></td></tr>`:`<tr><td><input type="date" value="${t.date}" data-change="txf" data-id="${t.id}" data-f="date"></td><td><select data-change="txf" data-id="${t.id}" data-f="cat">${catOptions(t.cat)}</select></td><td>${subOptions(t.cat,t.sub,true)?`<select data-change="txf" data-id="${t.id}" data-f="sub">${subOptions(t.cat,t.sub,true)}</select>`:""}</td><td><input class="num" value="${t.amount}" data-change="txf" data-id="${t.id}" data-f="amount" inputmode="decimal"></td><td class="n">${PLX_IDS.has(t.cat)?`<input type="checkbox" title="${L("paidPlx")}" data-change="txplx" data-id="${t.id}" ${t.plx?"checked":""}>`:""}</td><td class="wrap"><input class="wide" value="${esc(t.note)}" data-change="txf" data-id="${t.id}" data-f="note"></td><td><button class="x" title="${L("del")}" data-click="delTx" data-id="${t.id}">×</button></td></tr>`).join("");
+  const fl=monthFlow(mi);const isCur=mi===curMonthIdx();const pp=purchPotRows();
+  const box=(lab,v,cls,big)=>`<div style="min-width:120px"><div class="muted small">${lab}</div><div style="font-size:${big?22:17}px;font-weight:700" class="${cls||""}">${fmt1(v)} €</div></div>`;
+  const flow=`<div class="row" style="gap:22px;align-items:flex-end;margin-bottom:6px">${box(L("salary"),fl.sal)}<div class="muted" style="padding-bottom:4px">−</div>${box(L("flowSpent"),fl.spent)}<div class="muted" style="padding-bottom:4px">−</div>${box(L("flowInvested"),fl.inv)}<div class="muted" style="padding-bottom:4px">=</div>${box(L("flowLeft"),fl.left,fl.left<0?"bad":"good",true)}</div>
+   <div class="row" style="gap:8px;margin:8px 0 14px"><span class="pill">${L("potBalance")}: <b>${fmt1(travelPot().balance)} €</b></span><span class="pill">${L("plxTitle")}: <b>${fmt1(pluxeeBalance())} €</b></span><span class="pill">${L("clothesPot")}: <b>${fmt1(clothesPot()[mi].bal)} €</b></span><span class="pill">${L("bigPot")}: <b>${fmt1(pp[mi].bal)} €</b></span>${isCur?"":`<span class="muted small">${L("potsNow")}</span>`}</div>`;
+  const span=mi===0?` <span class="muted small" style="font-weight:400">(23 Nov – 31 Dec)</span>`:"";
+  return `<div class="card"><h2>${L("quickAdd")}</h2>${quickAdd()}</div>
+  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">${mLabel(MK[mi])}${span}</h2>
+   <div class="row"><button class="btn sm" data-click="em" data-d="-1">← ${L("prev")}</button><button class="btn sm" data-click="em" data-d="0">${L("thisMonth")}</button><button class="btn sm" data-click="em" data-d="1">${L("next")} →</button></div></div>
+   <div class="scroll">${flow}<table class="t"><tr><th>${L("cat")}</th><th class="n">${L("plan")}</th><th class="n">${L("actual")}</th><th class="n">${L("diff")}</th></tr>${rows}</table></div>
+   <div class="hint">${L("monthHint")}</div></div>
+  <div class="card"><h2>${L("txs")} · ${mLabel(MK[mi])}</h2>${list?`<div class="scroll"><table class="t"><tr><th>${L("date")}</th><th>${L("cat")}</th><th>${L("sub")}</th><th>${L("amount")}</th><th class="n">Up</th><th>${L("note")}</th><th></th></tr>${list}</table></div>`:`<div class="muted">${L("noTxM")}</div>`}</div>`;
+};
+function weeksGrid(){
+  const thu=w=>mkey(iso(addDays(w,3)));
+  let mh=`<tr><th></th>`,i=0;while(i<WEEKS.length){const k=thu(WEEKS[i]);let j=i;while(j<WEEKS.length&&thu(WEEKS[j])===k)j++;mh+=`<th class="n" colspan="${j-i}" style="border-inline-start:1px solid var(--line)">${mLabel(k)}</th>`;i=j}mh+="</tr>";
+  const cw=curWeek();
+  let dh=`<tr><th>${L("cat")}</th>`+WEEKS.map((w,k)=>`<th class="n" ${k===cw?'style="color:var(--accent)"':""}>${w.getDate()}/${w.getMonth()+1}</th>`).join("")+"</tr>";
+  const lists=WEEKS.map(w=>txIn(w,addDays(w,6)));
+  const has=WEEKS.map(w=>txIn(w,addDays(w,6),true).length>0);
+  let body=`<tr class="sec"><td>${L("actual")}</td>${WEEKS.map(()=>"<td></td>").join("")}</tr>`;
+  for(const id of allIds())body+=`<tr><td>${esc(catName(id))}</td>`+lists.map(l=>{const v=sumTx(l,id);return `<td class="n">${v?fmt(v):""}</td>`}).join("")+"</tr>";
+  const tot=lists.map(l=>spendIds().reduce((a,id)=>a+sumTx(l,id),0));
+  const tplan=WEEKS.map(w=>spendIds().reduce((a,id)=>a+rangePlan(id,w,7),0));
+  body+=`<tr class="sum"><td>${L("totalSpend")}</td>`+tot.map((v,k)=>`<td class="n">${has[k]?fmt(v):""}</td>`).join("")+"</tr>";
+  body+=`<tr class="sec"><td>${L("plan")}</td>${WEEKS.map(()=>"<td></td>").join("")}</tr>`;
+  for(const id of allIds().filter(x=>x!=="trip"))body+=`<tr><td>${esc(catName(id))}</td>`+WEEKS.map(w=>{const v=rangePlan(id,w,7);return `<td class="n muted">${v?fmt(v):""}</td>`}).join("")+"</tr>";
+  body+=`<tr class="sum"><td>${L("planSpend")}</td>`+tplan.map(v=>`<td class="n">${fmt(v)}</td>`).join("")+"</tr>";
+  body+=`<tr class="sec"><td>${L("diff")}</td>${WEEKS.map(()=>"<td></td>").join("")}</tr>`;
+  for(const id of spendIds())body+=`<tr><td>${esc(catName(id))}</td>`+WEEKS.map((w,k)=>has[k]?diffCell(rangePlan(id,w,7)-sumTx(lists[k],id)).replace("<td","<td"):"<td></td>").join("")+"</tr>";
+  body+=`<tr class="sum"><td>${L("totalSpend")}</td>`+WEEKS.map((w,k)=>has[k]?diffCell(tplan[k]-tot[k]):"<td></td>").join("")+"</tr>";
+  let run={};body+=`<tr class="sum"><td>${L("mtd")}</td>`+WEEKS.map((w,k)=>{const key=thu(w);if(!has[k])return "<td></td>";run[key]=(run[key]||0)+tplan[k]-tot[k];return diffCell(run[key])}).join("")+"</tr>";
+  return `<div class="scroll" data-keep="wg"><table class="t grid2">${mh}${dh}${body}</table></div>`;
+}
+P.budget=function(){
+  const v=ui.bview;
+  const tabs=`<div class="tabs">${["plan","actual","diff"].map(k=>`<button class="${v===k?"on":""}" data-click="bview" data-v="${k}">${L(k)}</button>`).join("")}</div>`;
+  const hasM=MK.map((k,i)=>hasLogs(i));
+  let head=`<tr><th>${L("cat")}</th>`+MK.map(k=>`<th class="n">${mLabel(k,true)}</th>`).join("")+`<th class="n">${L("total")}</th></tr>`;
+  let body="";
+  if(v==="plan"){
+    body+=`<tr class="sec"><td>${L("salary")}</td>`+MK.map((k,i)=>`<td class="n"><input class="num s" value="${S.salaryM[i]}" data-change="salm" data-i="${i}" inputmode="decimal"></td>`).join("")+`<td class="n">${fmt(MK.reduce((a,k,i)=>a+salaryOf(i),0))}</td></tr>`;
+    body+=`<tr><td><b>${L("investing")}</b></td>`+MK.map((k,i)=>`<td class="n"><input class="num s" style="font-weight:700" value="${S.investPlan[i]}" data-change="invp" data-i="${i}" inputmode="decimal"></td>`).join("")+`<td class="n"><b>${fmt(MK.reduce((a,k,i)=>a+investPlan(i),0))}</b></td></tr>`;
+    for(const c of S.cats){
+      body+=`<tr><td>${esc(tx(c.name))}${c.custom?` <button class="x" data-click="delCat" data-id="${c.id}">×</button>`:""}</td>`+MK.map((k,i)=>c.id==="subscriptions"?`<td class="n muted">${fmt(subsTotal(i))}</td>`:`<td class="n"><input class="num s" value="${c.plan[i]}" data-change="plan" data-id="${c.id}" data-i="${i}" inputmode="decimal"></td>`).join("")+`<td class="n">${fmt(MK.reduce((a,k,i)=>a+planFor(c,i),0))}</td></tr>`;
+    }
+    body+=`<tr><td class="muted">${L("plxRow")}</td>`+MK.map(()=>`<td class="n muted">${fmt1(+S.pluxee.monthly||0)}</td>`).join("")+`<td class="n muted">${fmt(MK.length*(+S.pluxee.monthly||0))}</td></tr>`;
+    body+=`<tr class="sum"><td>${L("unalloc")}</td>`+MK.map((k,i)=>{const u=unalloc(i);return `<td class="n ${u<0?"bad":u>0?"good":""}">${fmt(u)}</td>`}).join("")+`<td class="n">${fmt(MK.reduce((a,k,i)=>a+unalloc(i),0))}</td></tr>`;
+  }else if(v==="actual"){
+    for(const id of allIds()){body+=`<tr><td>${esc(catName(id))}</td>`+MK.map((k,i)=>`<td class="n">${hasM[i]?fmt(sumTx(monthTx(i),id)):""}</td>`).join("")+`<td class="n">${fmt(allTx().filter(t=>t.cat===id&&MK.includes(mkey(t.date))).reduce((a,t)=>a+(+t.amount||0),0))}</td></tr>`}
+    body+=`<tr class="sum"><td>${L("totalSpend")}</td>`+MK.map((k,i)=>`<td class="n">${hasM[i]?fmt(spendIds().reduce((a,id)=>a+sumTx(monthTx(i),id),0)):""}</td>`).join("")+"<td></td></tr>";
+  }else{
+    let totals=MK.map(()=>0);
+    for(const id of spendIds()){let rt=0;body+=`<tr><td>${esc(catName(id))}</td>`+MK.map((k,i)=>{if(!hasM[i])return "<td></td>";const d=catPlan(id,i)-sumTx(monthTx(i),id);totals[i]+=d;rt+=d;return diffCell(d)}).join("")+diffCell(rt)+"</tr>"}
+    body+=`<tr class="sum"><td>${L("totalSpend")}</td>`+MK.map((k,i)=>hasM[i]?diffCell(totals[i]):"<td></td>").join("")+diffCell(totals.reduce((a,b)=>a+b,0))+"</tr>";
+    body+=`<tr><td>${L("investing")} (${L("plan")} − ${L("actual")})</td>`+MK.map((k,i)=>hasM[i]?invCell(investPlan(i)-sumTx(monthTx(i),"investing")):"<td></td>").join("")+"<td></td></tr>";
+  }
+  const subs=S.subs.map(s=>`<tr><td><input value="${esc(s.name)}" data-change="sub" data-id="${s.id}" data-f="name" style="width:120px"></td><td><input class="num s" value="${s.amount}" data-change="sub" data-id="${s.id}" data-f="amount" inputmode="decimal"></td><td><select data-change="sub" data-id="${s.id}" data-f="cycle"><option value="monthly">${L("perMonth")}</option><option value="yearly" ${s.cycle==="yearly"?"selected":""}>${L("perYear")}</option></select>${s.cycle==="yearly"?` <select data-change="sub" data-id="${s.id}" data-f="month">${MN.en.map((m,i)=>`<option value="${i+1}" ${+s.month===i+1?"selected":""}>${m}</option>`).join("")}</select>`:""}</td><td><button class="x" data-click="delSub" data-id="${s.id}">×</button></td></tr>`).join("");
+  const yearlySubs=S.subs.filter(x=>x.cycle==="yearly");
+  const un=MK.map((k,i)=>[k,unalloc(i)]).filter(x=>Math.round(x[1])!==0);
+  return `<div class="card"><form class="form" data-submit="salAll"><label>${L("salary")}<input class="num" name="v" value="${salaryOf(curMonthIdx())}" inputmode="decimal" required></label><label>${L("fromMonth")}<select name="from">${MK.map((k,i)=>`<option value="${i}" ${i===curMonthIdx()?"selected":""}>${mLabel(k)}</option>`).join("")}</select></label><button class="btn primary">${L("applySal")}</button></form><div class="hint">${L("salHint")}</div>
+   ${un.length?`<div class="banner info" style="margin-top:10px;margin-bottom:0"><span>${L("unallocNote")} ${un.map(([k,u])=>`${mLabel(k)}: <b class="${u<0?"bad":"good"}">${fmt(u)} €</b>`).join(" · ")}</span></div>`:""}</div>
+  <div class="card">${tabs}<div class="scroll" data-keep="bud"><table class="t grid2">${head}${body}</table></div><div class="hint">${L("budgetHint")}</div></div>
+  <div class="grid"><div class="card"><h2>${L("subsTitle")} · ${fmt(subsMonthly())} € / ${L("month").toLowerCase()}${yearlySubs.length?` + ${fmt(yearlySubs.reduce((a,x)=>a+(+x.amount||0),0))} € / ${L("yearW")}`:""}</h2><div class="scroll"><table class="t">${subs}</table></div>
+   <form class="form" data-submit="addSub" style="margin-top:10px"><input name="name" placeholder="${L("name")}" required><input class="num" name="amount" placeholder="€" required inputmode="decimal"><select name="cycle"><option value="monthly">${L("perMonth")}</option><option value="yearly">${L("perYear")}</option></select><button class="btn sm">${L("add")}</button></form><div class="hint">${L("subsHint")}</div></div>
+   ${dlCard()}
+   ${pluxeeCard()}
+   <div class="card"><h2>${L("addCat")}</h2><form class="form" data-submit="addCat"><input name="name" placeholder="${L("name")}" required><input class="num" name="amount" placeholder="€ / ${L("month")}" inputmode="decimal"><label class="row" style="flex-direction:row;color:var(--ink)"><input type="checkbox" name="monthly"> ${L("monthlyBill")}</label><button class="btn sm">${L("add")}</button></form></div></div>`;
+};
+P.tasks=function(){
+  if(ui.tmonth==null)ui.tmonth=curMonthIdx();
+  const m=ui.tmonth;
+  const chips=MK.map((k,i)=>{const t=S.tasks.filter(x=>x.m===i),d=t.filter(x=>x.st===2).length;return `<button class="${i===m?"on":""}" data-click="tmonth" data-i="${i}">${mLabel(k,true)} · ${d}/${t.length}</button>`}).join("");
+  const all=S.tasks.length,done=S.tasks.filter(x=>x.st===2).length;
+  const list=S.tasks.filter(x=>x.m===m).map(t=>`<div class="task ${t.st===2?"done":""}"><button class="st st${t.st}" data-click="tst" data-id="${t.id}">${L("st")[t.st]}</button><div class="tx">${esc(tx(t.text))}</div><input class="note" placeholder="${L("notes")}" value="${esc(t.note)}" data-change="tnote" data-id="${t.id}"><button class="x" data-click="delTask" data-id="${t.id}">×</button></div>`).join("");
+  return `<div class="card"><div class="row" style="justify-content:space-between"><b>${L("allMonths")}: ${done} / ${all}</b><span class="muted">${all?Math.round(done/all*100):0}%</span></div>${pbar(done,all)}</div>
+  <div class="tabs">${chips}</div>
+  <div class="card"><h2>${mLabel(MK[m])}</h2>${list}<form class="form" data-submit="addTask" style="margin-top:12px"><input name="text" class="wide" style="flex:1" placeholder="${L("addTask")}" required><button class="btn primary">${L("add")}</button></form></div>`;
+};
+P.goals=function(){
+  const rows=S.goals.map((g,i)=>`<tr><td class="n">${i+1}</td><td class="wrap"><b>${esc(tx(g.text))}</b></td><td class="wrap muted">${esc(tx(g.deadline))}</td><td><button class="st st${g.st}" data-click="gst" data-id="${g.id}">${L("st")[g.st]}</button></td><td class="wrap"><input class="wide" value="${esc(g.note)}" data-change="gnote" data-id="${g.id}"></td></tr>`).join("");
+  const d=S.goals.filter(g=>g.st===2).length;
+  return `<div class="card"><b>${d} / ${S.goals.length}</b>${pbar(d,S.goals.length)}</div><div class="card"><div class="scroll"><table class="t"><tr><th>#</th><th>${L("goal")}</th><th>${L("deadline")}</th><th>${L("status")}</th><th>${L("notes")}</th></tr>${rows}</table></div></div>`;
+};
+const habitOn=(k,d)=>k+"-"+String(d).padStart(2,"0")>=HABIT_START;
+const hFreq=h=>h.freq||"daily";
+const mondayOf=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+function hChecked(h,ds){return ((S.checks[ds.slice(0,7)]||{})[h.id]||[]).includes(+ds.slice(8))}
+function hEligible(h,dt){if(iso(dt)<HABIT_START)return false;return hFreq(h)!=="daily"||h.days.includes(dt.getDay())}
+function weekStats(h,mon){let done=0,el=0;for(let i=0;i<7;i++){const d=addDays(mon,i);if(!hEligible(h,d))continue;el++;if(hChecked(h,iso(d)))done++}const f=hFreq(h);return {done,tg:f==="daily"?el:f==="weekly"?(el?(+h.times||1):0):null}}
+function monthStats(h,k){const [y,m]=k.split("-").map(Number),n=daysIn(k);let done=0,el=0;for(let d=1;d<=n;d++){const dt=new Date(y,m-1,d);if(!hEligible(h,dt))continue;el++;if(hChecked(h,iso(dt)))done++}
+  const f=hFreq(h);return {done,tg:f==="daily"?el:f==="weekly"?Math.round((+h.times||1)*el/7):(el?(+h.times||1):0)}}
+function habitTarget(h,k){return monthStats(h,k).tg}
+P.habits=function(){
+  if(!ui.hmonth){const t=ym(todayStr());ui.hmonth=(MK.includes(t)||t==="2026-11")?t:MK[0]}
+  const k=ui.hmonth,n=daysIn(k),c=S.checks[k]||{},[yy,mm]=k.split("-").map(Number);
+  const wd=i=>new Date(yy,mm-1,i+1).getDay();
+  const d0=k===ym(HABIT_START)?+HABIT_START.slice(8):1;const DS=[];for(let d=d0;d<=n;d++)DS.push(d-1);
+  const opts=["2026-11"].concat(MK).map(x=>`<option value="${x}" ${x===k?"selected":""}>${mLabel(x)}</option>`).join("");
+  const today=todayStr();
+  let head=`<tr><th>${L("habit")}</th><th>${L("days")}</th>`+DS.map(i=>`<th class="n" ${k+"-"+String(i+1).padStart(2,"0")===today?'style="color:var(--accent)"':""}>${i+1}<br><span class="small muted" style="font-weight:400">${WDL[wd(i)]}</span></th>`).join("")+`<th class="n">${L("target")}</th><th class="n">${L("done")}</th><th class="n">${L("rate")}</th><th></th></tr>`;
+  const rows=S.habits.map(h=>{const days=c[h.id]||[];const tg=habitTarget(h,k);const done=days.filter(d=>habitOn(k,d)&&h.days.includes(wd(d-1))).length;
+    return `<tr><td><input value="${esc(tx(h.name))}" data-change="hname" data-id="${h.id}" style="width:230px"></td><td style="white-space:nowrap">${WD.map(d=>`<button class="st ${h.days.includes(d)?"st2":"st0"}" style="min-width:0;padding:2px 6px;margin:0 1px" data-click="hday" data-id="${h.id}" data-d="${d}">${WDL[d]}</button>`).join("")}</td>`
+    +DS.map(i=>(habitOn(k,i+1)&&h.days.includes(wd(i)))?`<td class="c"><input type="checkbox" data-change="habit" data-k="${k}" data-h="${h.id}" data-d="${i+1}" ${days.includes(i+1)?"checked":""}></td>`:`<td class="c" style="background:var(--line2)"></td>`).join("")
+    +`<td class="n">${tg}</td><td class="n">${done}</td><td class="n">${tg?Math.round(done/tg*100)+"%":""}</td><td><button class="x" data-click="delHabit" data-id="${h.id}">×</button></td></tr>`}).join("");
+  return `<div class="card"><div class="row" style="margin-bottom:10px"><b>${L("month")}</b><select data-change="hmonth">${opts}</select></div><div class="scroll" data-keep="hb"><table class="t grid2 hab">${head}${rows}</table></div>
+  <form class="form" data-submit="addHabit" style="margin-top:12px"><input name="name" placeholder="${L("addHabit")}" required><button class="btn sm">${L("add")}</button></form><div class="hint">${L("habitDaysHint")}</div></div>`;
+};
+P.gym=function(){
+  const gt=ui.gtab||"workouts";
+  const tabs=`<div class="tabs">${[["workouts","workoutsTab"],["log","bodyScan"],["charts","chartsTab"]].map(([k,l])=>`<button class="${gt===k?"on":""}" data-click="gtab" data-v="${k}">${L(l)}</button>`).join("")}</div>`;
+  const A=k=>S.gym.act[k]||{};const has=v=>v!==""&&v!=null;
+  const series=GM.map(k=>{const a=A(k);return {k,w:has(a.w)?+a.w:null,f:has(a.f)?+a.f:null,m:has(a.m)?+a.m:null,fk:has(a.w)&&has(a.f)?a.w*a.f/100:null}});
+  const chg=(i,key)=>{const v=series[i][key];if(v==null)return null;for(let j=i-1;j>=0;j--)if(series[j][key]!=null)return v-series[j][key];return null};
+  if(gt==="charts")return tabs+gymCharts(series,chg);
+  if(gt==="workouts")return tabs+workoutsView();
+  const dc=(v,goodUp)=>v==null?"<td></td>":`<td class="n ${goodUp==null||Math.abs(v)<0.05?"":((v>0)===goodUp?"good":"bad")}">${v>0?"+":""}${fmt1(v)}</td>`;
+  const inp=(k,f)=>`<td class="n"><input class="num s" value="${A(k)[f]??""}" data-change="gact" data-k="${k}" data-f="${f}" inputmode="decimal"></td>`;
+  const rows=series.map((r,i)=>`<tr><td>${mLabel(r.k)}</td>${inp(r.k,"w")}${inp(r.k,"f")}${inp(r.k,"m")}<td class="n">${r.fk==null?"":fmt1(r.fk)}</td>${dc(chg(i,"w"),null)}${dc(chg(i,"m"),true)}${dc(chg(i,"fk"),false)}</tr>`).join("");
+  return tabs+`<div class="card"><h2>${L("bodyScan")}</h2><div class="scroll"><table class="t"><tr><th>${L("month")}</th><th class="n">${L("weight")}</th><th class="n">${L("fat")}</th><th class="n">${L("muscle")}</th><th class="n">${L("fatKg")}</th><th class="n">${L("wChg")}</th><th class="n">${L("muscleChg")}</th><th class="n">${L("fatChg")}</th></tr>${rows}</table></div><div class="hint">${L("gymHint2")}</div></div>`;
+};
+const fmt2=n=>(n===""||n==null||isNaN(n))?"":(Math.round(n*100)/100).toLocaleString("en-US",{maximumFractionDigits:2});
+const shortD=d=>`${+d.slice(8)}/${+d.slice(5,7)}`;
+function exLogs(exId){return S.gym.wlog.filter(l=>l.ex===exId).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
+function nextDayIdx(){const PG=S.gym.program;const L2=S.gym.wlog.filter(l=>!l.base).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);if(!L2.length)return 0;const i=PG.findIndex(d=>d.id===L2[L2.length-1].day);return (i+1)%PG.length}
+function workoutsView(){
+  const PG=S.gym.program||[];if(!PG.length)return `<div class="card muted">${L("noProgram")}</div>`;const nx=PG[nextDayIdx()];if(!ui.gday||!PG.some(d=>d.id===ui.gday))ui.gday=nx.id;
+  const day=PG.find(d=>d.id===ui.gday);const date=ui.gdate||todayStr();
+  const dtabs=`<div class="tabs">${PG.map(d=>`<button class="${d.id===day.id?"on":""}" data-click="gday" data-v="${d.id}">${esc(d.name)}${d.id===nx.id?" · "+L("nextUp"):""}</button>`).join("")}</div>`;
+  const act=day.ex.filter(e=>e.active!==false),off=day.ex.filter(e=>e.active===false);
+  const row=e=>{const ls=exLogs(e.id);const prev=ls.filter(x=>x.date<date).slice(-1)[0];const cur=ls.find(x=>x.date===date);const gain=ls.length>1?ls[ls.length-1].w-ls[0].w:null;
+    return `<tr><td><input value="${esc(e.name)}" data-change="exf" data-id="${e.id}" data-f="name" style="width:100%;min-width:220px"></td><td class="n"><input value="${esc(e.sets||"")}" data-change="exf" data-id="${e.id}" data-f="sets" style="width:58px;text-align:center"></td>
+     <td class="n">${prev?`<b>${fmt2(prev.w)}</b> <span class="muted small">${shortD(prev.date)}</span>`:`<span class="muted small">—</span>`}</td>
+     <td class="n"><input class="num s" name="w_${e.id}" value="${cur?cur.w:""}" inputmode="decimal" placeholder="${prev?fmt2(prev.w):"kg"}" style="font-weight:700"></td>
+     <td class="n ${gain>0.01?"good":gain<-0.01?"bad":""}">${gain==null?"":(gain>0?"+":"")+fmt2(gain)}</td>
+     <td><input value="${esc(e.note||"")}" data-change="exf" data-id="${e.id}" data-f="note" placeholder="${L("note")}" style="min-width:130px"></td>
+     <td style="white-space:nowrap"><button type="button" class="btn sm" data-click="exPause" data-id="${e.id}" title="${L("pauseEx")}">${L("pauseEx")}</button> <button type="button" class="x" data-click="exDel" data-id="${e.id}" title="${L("del")}">×</button></td></tr>`};
+  const dates=[...new Set(S.gym.wlog.filter(l=>l.day===day.id).map(l=>l.date))].sort().slice(-6);
+  const hist=dates.length?`<div class="scroll"><table class="t"><tr><th>${L("exercise")}</th>${dates.map(d=>`<th class="n">${shortD(d)} <button type="button" class="x" data-click="delSession" data-d="${d}" title="${L("del")}">×</button></th>`).join("")}</tr>${act.map(e=>`<tr><td>${esc(e.name)}</td>${dates.map(d=>{const l=exLogs(e.id).find(x=>x.date===d);return `<td class="n">${l?fmt2(l.w):""}</td>`}).join("")}</tr>`).join("")}</table></div>`:`<div class="muted">${L("noSessions")}</div>`;
+  return `<div class="card">${dtabs}
+   <form data-submit="saveSession"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">${esc(day.name)}</h2><label class="row small muted">${L("date")} <input type="date" value="${date}" data-change="gdate"></label></div>
+   <div class="scroll"><table class="t"><tr><th>${L("exercise")}</th><th class="n">${L("setsReps")}</th><th class="n">${L("lastTime")}</th><th class="n">${L("todayKg")}</th><th class="n">${L("gainStart")}</th><th>${L("note")}</th><th></th></tr>${act.map(row).join("")}</table></div>
+   <div class="row" style="margin-top:12px"><button class="btn primary">${L("saveSession")}</button><span class="muted small">${L("saveHint")}</span></div></form>
+   ${off.length?`<details style="margin-top:14px"><summary class="muted">${L("notNow")} (${off.length})</summary><table class="t" style="margin-top:6px">${off.map(e=>`<tr><td class="muted">${esc(e.name)}</td><td class="n muted">${esc(e.sets||"")}</td><td class="muted small">${exLogs(e.id).length?L("lastTime")+": "+fmt2(exLogs(e.id).slice(-1)[0].w):""}</td><td><button class="btn sm" data-click="exResume" data-id="${e.id}">${L("bringBack")}</button></td></tr>`).join("")}</table></details>`:""}
+   <form class="form" data-submit="addEx" style="margin-top:14px"><input name="name" placeholder="${L("addLift")}" required style="min-width:220px"><input name="sets" placeholder="3×10" style="width:70px"><button class="btn sm">${L("add")}</button></form></div>
+  <div class="card"><h2>${L("history")} · ${esc(day.name)}</h2>${hist}<div class="hint">${L("historyHint")}</div></div>`;
+}
+
+function lineChart(vals,labels,tips){
+  const W=560,H=200,pl=44,pr=12,pt=14,pb=26,iw=W-pl-pr,ih=H-pt-pb,n=vals.length;
+  const pts=vals.map(v=>v==null||v===""?null:+v);const real=pts.filter(v=>v!=null);
+  if(!real.length)return `<div class="muted">${L("noData")}</div>`;
+  let lo=Math.min(...real),hi=Math.max(...real);if(hi-lo<1){lo-=0.5;hi+=0.5}const pad=(hi-lo)*0.15;lo-=pad;hi+=pad;
+  const x=i=>pl+(n===1?iw/2:iw*i/(n-1)),y=v=>pt+ih-(v-lo)/(hi-lo)*ih,sw=iw/Math.max(1,n-1);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  [lo,(lo+hi)/2,hi].forEach(t=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/><text x="${pl-6}" y="${y(t)+3}" text-anchor="end">${fmt1(t)}</text>`});
+  let d="";pts.forEach((v,i)=>{if(v!=null)d+=(d?"L":"M")+x(i).toFixed(1)+","+y(v).toFixed(1)});
+  s+=`<path d="${d}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach((v,i)=>{if(v!=null)s+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--s1)" stroke="var(--panel)" stroke-width="2"/>`;
+    if(labels[i])s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${esc(labels[i])}</text>`;
+    s+=`<rect x="${x(i)-sw/2}" y="${pt}" width="${sw}" height="${ih}" fill="transparent" data-tip="${esc(tips[i])}"/>`});
+  return `<div class="chart">${s}</svg></div>`}
+function divBars(vals,labels,tips){
+  const W=560,H=170,pl=44,pr=12,pt=12,pb=24,iw=W-pl-pr,ih=H-pt-pb,n=vals.length;const real=vals.filter(v=>v!=null);
+  if(!real.length)return `<div class="muted">${L("noChangeYet")}</div>`;
+  const m=Math.max(0.5,...real.map(Math.abs))*1.15;const y=v=>pt+ih/2-v/m*(ih/2);const slot=iw/n,bw=Math.min(22,slot*0.6);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  [m,0,-m].forEach(t=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/><text x="${pl-6}" y="${y(t)+3}" text-anchor="end">${t>0?"+":""}${fmt1(t)}</text>`});
+  vals.forEach((v,i)=>{const cx=pl+slot*i+slot/2;if(v!=null&&Math.abs(v)>0.001){const top=Math.min(y(v),y(0)),h=Math.abs(y(v)-y(0));s+=`<rect x="${cx-bw/2}" y="${top}" width="${bw}" height="${Math.max(1,h)}" rx="3" fill="var(--s1)"/>`}
+    if(labels[i])s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${esc(labels[i])}</text>`;
+    s+=`<rect x="${pl+slot*i}" y="${pt}" width="${slot}" height="${ih}" fill="transparent" data-tip="${esc(tips[i])}"/>`});
+  return `<div class="chart">${s}</svg></div>`}
+function gymCharts(series,chg){
+  const labs=series.map(r=>MN.en[+r.k.slice(5)-1]);
+  const first=key=>series.find(r=>r[key]!=null),last=key=>[...series].reverse().find(r=>r[key]!=null);
+  const card=(title,key,unit,goodUp)=>{const f=first(key),l=last(key);const d=f&&l&&f!==l?l[key]-f[key]:null;
+    const stat=l?`<div class="stat"><span><b>${fmt1(l[key])} ${unit}</b>${L("latest")} · ${mLabel(l.k,true)}</span>${d!=null?`<span><b class="${goodUp==null||Math.abs(d)<0.05?"":((d>0)===goodUp?"good":"bad")}">${d>0?"+":""}${fmt1(d)} ${unit}</b>${L("sinceFirst")} ${mLabel(f.k,true)}</span>`:""}</div>`:"";
+    return `<div class="card"><h2>${title}</h2>${stat}${lineChart(series.map(r=>r[key]),labs,series.map(r=>`${mLabel(r.k)}\n${r[key]==null?"—":fmt1(r[key])+" "+unit}`))}</div>`};
+  const bars=(title,key,unit)=>{const v=series.map((r,i)=>chg(i,key));return `<div class="card"><h2>${title}</h2>${divBars(v,labs,series.map((r,i)=>`${mLabel(r.k)}\n${v[i]==null?"—":(v[i]>0?"+":"")+fmt1(v[i])+" "+unit}`))}</div>`};
+  const G=`style="grid-template-columns:repeat(auto-fill,minmax(380px,1fr))"`;
+  const PGc=S.gym.program||[];if(PGc.length&&(!ui.gcday||!PGc.some(d=>d.id===ui.gcday)))ui.gcday=PGc[0].id;
+  const ctabs=`<div class="tabs" style="margin-top:6px">${PGc.map(d=>`<button class="${d.id===ui.gcday?"on":""}" data-click="gcday" data-v="${d.id}">${esc(d.name)}</button>`).join("")}</div>`;
+  const exCards=PGc.filter(d=>d.id===ui.gcday).map(d=>{const cards=d.ex.filter(e=>e.active!==false&&exLogs(e.id).length).map(e=>{const ls=exLogs(e.id);const g=ls.length>1?ls[ls.length-1].w-ls[0].w:null;
+      return `<div class="card"><h2 style="font-size:14px">${esc(e.name)}</h2><div class="stat"><span><b>${fmt2(ls[ls.length-1].w)} kg</b>${L("latest")} · ${shortD(ls[ls.length-1].date)}</span>${g!=null?`<span><b class="${g>0.01?"good":g<-0.01?"bad":""}">${g>0?"+":""}${fmt2(g)} kg</b>${L("sinceFirst")} ${shortD(ls[0].date)}</span>`:""}</div>${lineChart(ls.map(l=>l.w),ls.map(l=>shortD(l.date)),ls.map(l=>`${shortD(l.date)}\n${fmt2(l.w)} kg`))}</div>`}).join("");
+    return `<h2 style="margin:16px 0 6px">${L("exProgress")}</h2>${ctabs}`+(cards?`<div class="grid" ${G}>${cards}</div>`:`<div class="card muted">${L("noSessions")}</div>`)}).join("");
+  return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr))">${card(L("weight"),"w","kg",null)}${card(L("muscle"),"m","kg",true)}${card(L("fatKg"),"fk","kg",false)}${card(L("fat"),"f","%",false)}${bars(L("muscleChg"),"m","kg")}${bars(L("fatChg"),"fk","kg")}</div>
+   ${exCards}<div class="hint">${L("gymChartsHint")}</div>`}
+
+function wfaCard(){const W=S.vac.wfa;const used=W.uses.reduce((a,u)=>a+(+u.days||0),0);const left=(+W.total||0)-used;
+  const rows=W.uses.map(u=>`<tr><td><input class="wide" value="${esc(u.label)}" data-change="wfaf" data-id="${u.id}" data-f="label" style="min-width:260px"></td><td class="n"><input class="num s" value="${u.days}" data-change="wfaf" data-id="${u.id}" data-f="days" inputmode="decimal"></td><td><button class="x" data-click="delWfa" data-id="${u.id}">×</button></td></tr>`).join("");
+  return `<div class="card"><h2>${L("wfaTitle")}</h2><div class="row" style="margin-bottom:10px"><span class="muted small">${L("wfaPerYear")}</span><input class="num s" value="${W.total}" data-change="wfaTotal" inputmode="decimal"><span class="pill">${L("wfaUsed")}: <b>${used}</b></span><span class="pill ${left<0?"warn":"ok"}">${L("wfaLeft")}: <b>${left}</b></span></div>
+   <table class="t"><tr><th>${L("wfaWhat")}</th><th class="n">${L("days")}</th><th></th></tr>${rows}</table>
+   <form class="form" data-submit="addWfa" style="margin-top:10px"><input name="label" placeholder="${L("wfaWhat")}" required style="min-width:240px"><input class="num s" name="days" placeholder="${L("days")}" required inputmode="decimal"><button class="btn sm">${L("add")}</button></form><div class="hint">${L("wfaHint")}</div></div>`}
+P.travel=function(){
+  const V=S.vac;const sum=f=>V.rows.reduce((a,r)=>a+(+r[f]||0),0);const avail=(+V.entitle||0)+(+V.carried||0);const leaveLeft=avail-sum("bal");
+  const W=V.wfa;const wfaLeft=(+W.total||0)-W.uses.reduce((a,u)=>a+(+u.days||0),0);
+  const tp=travelPot();const today=todayStr();const nt=S.trips.filter(t=>t.start>=today).sort((a,b)=>a.start<b.start?-1:1)[0];
+  const tt=S.tx.filter(t=>t.cat==="trip");const spentOf=id=>tt.filter(t=>t.sub===id).reduce((a,t)=>a+(+t.amount||0),0);
+  const trows=S.trips.slice().sort((a,b)=>a.start<b.start?-1:1).map(t=>{const sp=spentOf(t.id),b=t.budget===""?"":+t.budget;return `<tr><td><input value="${esc(t.name)}" data-change="tripf" data-id="${t.id}" data-f="name" style="width:200px"></td><td><input type="date" value="${t.start}" data-change="tripf" data-id="${t.id}" data-f="start"></td><td><input type="date" value="${t.end}" data-change="tripf" data-id="${t.id}" data-f="end"></td><td class="n"><input class="num" value="${t.budget}" data-change="tripf" data-id="${t.id}" data-f="budget" inputmode="decimal"></td><td class="n"><b>${sp?fmt(sp):""}</b></td>${b===""?"<td></td>":diffCell(b-sp)}<td style="min-width:100px">${b===""?"":pbar(sp,b)}</td><td><button class="x" data-click="delTrip" data-id="${t.id}">×</button></td></tr>`}).join("");
+  const budgets=S.trips.reduce((a,t)=>a+(+t.budget||0),0);
+  const vrows=V.rows.map(r=>`<tr><td><b>${esc(tx(r.period))}</b></td><td class="n">${r.total}</td><td class="n">${r.bal}</td><td class="n">${r.comp||""}</td><td class="wrap">${esc(tx(r.plan))}</td><td class="n"><input type="checkbox" data-change="vbook" data-id="${r.id}" ${r.booked?"checked":""}></td></tr>`).join("");
+  const tl=tp.rows.map(r=>`<tr><td>${mLabel(r.k)}</td><td class="n">${fmt(r.s)}</td><td class="n">${r.bud?fmt(r.bud):""}</td><td class="n ${r.pbal<0?"bad":""}">${fmt(r.pbal)}</td><td class="n">${r.tf?fmt(r.tf):""}${r.tfAuto?` <span class="chip">${L("autoChip")}</span>`:""}</td><td class="n">${r.sp?fmt(r.sp):""}</td><td class="n ${r.abal<0?"bad":""}"><b>${fmt(r.abal)}</b></td></tr>`).join("");
+  const card=(h,big,sub,cls)=>`<div class="card"><h3>${h}</h3><div class="big ${cls||""}">${big}</div>${sub?`<div class="muted small">${sub}</div>`:""}</div>`;
+  return `<div class="grid">${card(L("leaveLeft"),leaveLeft,`${L("of")} ${avail} ${L("daysW")}`,leaveLeft<0?"bad":"")}${card(L("wfaTitle"),wfaLeft,L("daysLeftW"),wfaLeft<0?"bad":"")}${card(L("potBalance"),fmt(tp.balance)+" €","",tp.balance<0?"bad":"")}${card(L("nextTrip"),nt?Math.ceil((parse(nt.start)-parse(today))/864e5)+" "+L("daysLeft"):"—",nt?esc(nt.name):"")}</div>
+  <div class="card"><h2>${L("trips")} · ${fmt(budgets)} €</h2><div class="scroll"><table class="t"><tr><th>${L("trip")}</th><th>${L("from")}</th><th>${L("to")}</th><th class="n">${L("tripBudget")}</th><th class="n">${L("spentM")}</th><th class="n">${L("leftT")}</th><th></th><th></th></tr>${trows}</table></div>
+   <form class="form" data-submit="addTrip" style="margin-top:10px"><input name="name" placeholder="${L("newTrip")}" required><input type="date" name="start" required><input type="date" name="end" required><input class="num" name="budget" placeholder="€"><button class="btn sm">${L("addTrip")}</button></form><div class="hint">${L("tripsShort")}</div></div>
+  <div class="card"><h2>${L("leaveTitle")}</h2><div class="row" style="margin-bottom:10px"><label class="small muted">${L("entitle")}<br><input class="num s" value="${V.entitle}" data-change="vnum" data-f="entitle"></label><label class="small muted">${L("carried")}<br><input class="num s" value="${V.carried}" data-change="vnum" data-f="carried"></label><span class="pill">${L("available")}: <b>${avail}</b></span><span class="pill ${leaveLeft<0?"warn":"ok"}">${L("remaining")}: <b>${leaveLeft}</b></span></div>
+   <div class="scroll"><table class="t"><tr><th>${L("period")}</th><th class="n">${L("daysOff")}</th><th class="n">${L("fromBal")}</th><th class="n">${L("comp")}</th><th>${L("plan")}</th><th class="n">${L("booked")}</th></tr>${vrows}<tr class="sum"><td>${L("total")}</td><td class="n">${sum("total")}</td><td class="n">${sum("bal")}</td><td class="n">${sum("comp")}</td><td></td><td class="n">${V.rows.filter(r=>r.booked).length}/${V.rows.length}</td></tr></table></div></div>
+  ${wfaCard()}
+  <details class="card"><summary><h2 style="display:inline">${L("potTimeline")}</h2> <span class="muted small">(${L("clickOpen")})</span></summary><div class="scroll" style="margin-top:10px"><table class="t"><tr><th>${L("month")}</th><th class="n">${L("savedM")}</th><th class="n">${L("budgetsM")}</th><th class="n">${L("plannedBal")}</th><th class="n">${L("transferredM")}</th><th class="n">${L("spentM")}</th><th class="n">${L("actualBal")}</th></tr>${tl}</table></div></details>`;
+};
+P.vacation=function(){
+  const V=S.vac;const sum=f=>V.rows.reduce((a,r)=>a+(+r[f]||0),0);
+  const rows=V.rows.map(r=>`<tr><td><b>${esc(tx(r.period))}</b></td><td class="n">${r.total}</td><td class="n">${r.bal}</td><td class="n">${r.comp||""}</td><td class="wrap">${esc(tx(r.plan))}</td><td class="n"><input type="checkbox" data-change="vbook" data-id="${r.id}" ${r.booked?"checked":""}></td></tr>`).join("");
+  const light=SEED.light.map(r=>`<tr><td class="wrap"><b>${esc(tx(r.trip))}</b></td><td class="wrap">${esc(tx(r.before))}</td><td class="wrap">${esc(tx(r.during))}</td><td class="wrap">${esc(tx(r.after))}</td></tr>`).join("");
+  const avail=(+V.entitle||0)+(+V.carried||0);
+  return `<div class="grid"><div class="card"><h3>${L("entitle")}</h3><input class="num" value="${V.entitle}" data-change="vnum" data-f="entitle"></div><div class="card"><h3>${L("carried")}</h3><input class="num" value="${V.carried}" data-change="vnum" data-f="carried"></div><div class="card"><h3>${L("available")}</h3><div class="big">${avail}</div></div><div class="card"><h3>${L("remaining")}</h3><div class="big ${avail-sum("bal")<0?"bad":""}">${avail-sum("bal")}</div></div></div>
+  <div class="card"><div class="scroll"><table class="t"><tr><th>${L("period")}</th><th class="n">${L("daysOff")}</th><th class="n">${L("fromBal")}</th><th class="n">${L("comp")}</th><th>${L("plan")}</th><th class="n">${L("booked")}</th></tr>${rows}<tr class="sum"><td>${L("total")}</td><td class="n">${sum("total")}</td><td class="n">${sum("bal")}</td><td class="n">${sum("comp")}</td><td></td><td class="n">${V.rows.filter(r=>r.booked).length}/${V.rows.length}</td></tr></table></div><div class="hint">${esc(tx(SEED.vacNote))}</div></div>
+  ${wfaCard()}
+  <div class="card"><h2>${L("lightTitle")}</h2><div class="scroll"><table class="t"><tr><th></th><th>${L("before")}</th><th>${L("during")}</th><th>${L("after")}</th></tr>${light}</table></div><div class="hint">${esc(tx(SEED.lightNote))}</div></div>`;
+};
+P.purchases=function(){
+  const bp=catById("bigPurchases");
+  const loggedOf=id=>S.tx.filter(t=>t.cat==="bigPurchases"&&t.sub===id).reduce((a,t)=>a+(+t.amount||0),0);
+  const items=plannedP().map(p=>{const lg=loggedOf(p.id);const act=lg>0?lg:p.actual;const d=act!==""?p.price-act:"";return `<tr><td><input value="${esc(tx(p.name))}" data-change="pf" data-id="${p.id}" data-f="name"></td><td class="n"><input class="num" value="${p.price}" data-change="pf" data-id="${p.id}" data-f="price"></td><td><select data-change="pf" data-id="${p.id}" data-f="month">${MN[S.lang].map((m,i)=>`<option value="${i+1}" ${+p.month===i+1?"selected":""}>${m} 2027</option>`).join("")}</select></td><td class="wrap muted small">${esc(tx(p.timing))}</td><td class="n"><input type="checkbox" data-change="pbought" data-id="${p.id}" ${p.bought||lg>0?"checked":""}></td><td class="n">${lg>0?`<b title="${L("fromLog")}">${fmt(lg)}</b>`:`<input class="num" value="${p.actual}" data-change="pf" data-id="${p.id}" data-f="actual">`}</td>${diffCell(d)}<td><button class="x" data-click="delP" data-id="${p.id}">×</button></td></tr>`}).join("");
+  const ot=otherPurchTx();const byM={};for(const t of ot){const k=mkey(t.date);byM[k]=(byM[k]||0)+(+t.amount||0)}
+  const otTot=ot.reduce((a,t)=>a+(+t.amount||0),0);
+  const otherRows=ot.map(t=>`<tr><td>${t.date}</td><td>${esc(purchName(t.sub)||L("unspecified"))}</td><td class="n"><b>${(+t.amount).toLocaleString("en-US",{maximumFractionDigits:2})}</b></td><td class="wrap muted small">${esc(t.note)}</td></tr>`).join("");
+  const srows=purchPotRows().map(r=>`<tr><td>${r.m}</td><td class="n">${fmt(r.save)}</td><td class="n">${r.buy?fmt(r.buy):""}</td><td class="n ${r.bal<0?"bad":""}"><b>${fmt(r.bal)}</b></td></tr>`).join("");
+  const dl=dealsSaved();
+  const tot=plannedP().reduce((a,p)=>a+(+p.price||0),0);
+  return `<div class="card"><div class="scroll"><table class="t"><tr><th>${L("item")}</th><th class="n">${L("price")}</th><th>${L("buyMonth")}</th><th></th><th class="n">${L("bought")}</th><th class="n">${L("actualPrice")}</th><th class="n">${L("diff")}</th><th></th></tr>${items}<tr class="sum"><td>${L("total")}</td><td class="n">${fmt(tot)}</td><td colspan="6"></td></tr></table></div>
+  <form class="form" data-submit="addP" style="margin-top:10px"><input name="name" placeholder="${L("addItem")}" required><input class="num" name="price" placeholder="€" required><button class="btn sm">${L("add")}</button></form><div class="hint">${L("purchHint")}</div></div>
+  <div class="card"><h2>${L("otherPurch")} · ${fmt(otTot)} €</h2>${otherRows?`<div class="scroll"><table class="t"><tr><th>${L("date")}</th><th>${L("item")}</th><th class="n">${L("amount")}</th><th>${L("note")}</th></tr>${otherRows}</table></div><div class="hint">${Object.entries(byM).map(([k,v])=>`${mLabel(k)}: <b>${fmt(v)} €</b>`).join(" · ")}</div>`:`<div class="muted">${L("noOther")}</div>`}</div>
+  <div class="card"><h2>${L("savings")}</h2>${dl?`<div class="banner info" style="margin-bottom:10px"><span>${L("dealsLeft")}: <b>${fmt(dl)} €</b> ${L("staysPot")}</span></div>`:""}<table class="t"><tr><th>${L("month")}</th><th class="n">${L("monthlySave")}</th><th class="n">${L("buys")}</th><th class="n">${L("balance")}</th></tr>${srows}</table></div>`;
+};
+P.books=function(){
+  const rows=S.books.map(b=>`<tr><td>${esc(tx(b.month))}</td><td class="wrap"><b>${esc(tx(b.title))}</b></td><td class="n">${esc(b.pages)}</td><td><button class="st st${b.st}" data-click="bst" data-id="${b.id}">${L("bst")[b.st]}</button></td></tr>`).join("");
+  return `<div class="card"><div class="scroll"><table class="t"><tr><th>${L("month")}</th><th>${L("book")}</th><th class="n">${L("pages")}</th><th>${L("status")}</th></tr>${rows}</table></div></div>`;
+};
+P.cash=function(){
+  const cm=curMonthIdx();const now=cashRow(cm);const curK=mkey(todayStr());
+  const st=r=>!r.has?`<span class="muted small">${L("noDataM")}</span>`:r.done?`<span class="pill ok">${L("counted")}</span>`:`<span class="pill warn">${L("soFarShort")}</span>`;
+  const bold=s=>s.replace('<td ','<td style="font-weight:700" ');
+  const rows=MK.map((k,i)=>{const r=cashRow(i);return `<tr><td>${mLabel(k)}</td><td class="n">${fmt(r.plan)}</td><td class="n">${r.has?fmt(r.act):""}</td>${r.has?diffCell(r.under):"<td></td>"}<td class="n">${fmt(r.ip)}</td><td class="n">${r.ia?fmt(r.ia):""}</td>${r.has&&r.done?invCell(r.inv):`<td class="n muted small">${r.has?L("pending"):""}</td>`}${r.has&&Math.round(r.un)?diffCell(r.un):"<td></td>"}${r.has?bold(diffCell(r.total)):"<td></td>"}<td>${st(r)}</td></tr>`}).join("");
+  const tp=travelPot();
+  const trows=tp.rows.filter(r=>r.k<=curK||r.tf||r.sp).map(r=>`<tr><td>${mLabel(r.k)}</td><td class="n">${fmt(r.s)}</td><td class="n">${fmt(r.tf)}${r.tfAuto?` <span class="chip">${L("assumed")}</span>`:""}</td>${diffCell(r.s-r.tf)}<td class="n">${r.sp?fmt(r.sp):""}</td><td class="n"><b>${fmt(r.abal)}</b></td></tr>`).join("");
+  const spentOf=id=>S.tx.filter(t=>t.cat==="trip"&&t.sub===id).reduce((a,t)=>a+(+t.amount||0),0);
+  const tl=S.trips.slice().sort((a,b)=>a.start<b.start?-1:1).filter(t=>spentOf(t.id)||t.start<=todayStr());
+  const tripRows=tl.map(t=>{const sp=spentOf(t.id),b=t.budget===""?"":+t.budget;return `<tr><td>${esc(t.name)}</td><td class="n">${b===""?"":fmt(b)}</td><td class="n">${fmt(sp)}</td>${b===""?"<td></td>":diffCell(b-sp)}</tr>`}).join("");
+  const tripLeft=tl.reduce((a,t)=>a+(t.budget===""?0:(+t.budget-spentOf(t.id))),0);
+  const pp=purchPotRows(),cp=clothesPot();
+  const potRows=MK.map((k,i)=>i>cm?"":`<tr><td>${mLabel(k)}</td><td class="n">${fmt(cp[i].save)}</td><td class="n">${cp[i].sp?fmt(cp[i].sp):""}</td><td class="n"><b>${fmt(cp[i].bal)}</b></td><td class="n">${fmt(pp[i].save)}</td><td class="n">${pp[i].buy?fmt(pp[i].buy):""}</td><td class="n"><b>${fmt(pp[i].bal)}</b></td></tr>`).join("");
+  const card=(h,v,sub,cls)=>`<div class="card"><h3>${h}</h3><div class="big ${cls||(v<0?"bad":"")}">${fmt1(v)} €</div>${sub?`<div class="muted small">${sub}</div>`:""}</div>`;
+  return `<div class="grid">${card(L("cashBal"),cashBalance(),L("cashAvailSub"),cashBalance()<0?"bad":"good")}${card(L("cashMonth")+" · "+mLabel(MK[cm]),now.total,L("cashMonthSub"))}${card(L("potBalance"),tp.balance,tripLeft?`${L("tripLeft")}: ${fmt(tripLeft)} €`:"")}${card(L("clothesPot"),cp[cm].bal)}${card(L("bigPot"),pp[cm].bal,dealsSaved()?`${L("deals")}: ${fmt(dealsSaved())} €`:"")}</div>
+  <div class="card"><h2>1 · ${L("secDaily")}</h2><div class="scroll"><table class="t"><tr><th>${L("month")}</th><th class="n">${L("dailyPlan")}</th><th class="n">${L("dailyAct")}</th><th class="n">${L("underOver")}</th><th class="n">${L("investPlan")}</th><th class="n">${L("flowInvested")}</th><th class="n">${L("invDiff")}</th><th class="n">${L("unalloc")}</th><th class="n">${L("cashTot")}</th><th>${L("statusC")}</th></tr>${rows}</table></div><div class="hint">${L("cashHint")}</div></div>
+  <div class="card"><h2>2 · ${L("secTravel")}</h2><div class="scroll"><table class="t"><tr><th>${L("month")}</th><th class="n">${L("plannedTransfer")}</th><th class="n">${L("transferredM")}</th><th class="n">${L("keptOut")}</th><th class="n">${L("spentTrips")}</th><th class="n">${L("potBalance")}</th></tr>${trows}</table></div>
+   ${tripRows?`<h3 style="margin-top:16px">${L("trips")}</h3><div class="scroll"><table class="t"><tr><th>${L("trip")}</th><th class="n">${L("tripBudget")}</th><th class="n">${L("spentM")}</th><th class="n">${L("leftT")}</th></tr>${tripRows}</table></div>`:""}<div class="hint">${L("travelHint")}</div></div>
+  <div class="card"><h2>3 · ${L("secPots")}</h2><div class="scroll"><table class="t"><tr><th></th><th class="n" colspan="3">${L("clothesPot")}</th><th class="n" colspan="3">${L("bigPot")}</th></tr><tr><th>${L("month")}</th><th class="n">${L("savedC")}</th><th class="n">${L("spentM")}</th><th class="n">${L("balance")}</th><th class="n">${L("savedC")}</th><th class="n">${L("buys")}</th><th class="n">${L("balance")}</th></tr>${potRows}</table></div><div class="hint">${L("potsHint")}</div></div>`;
+};
+P.trips=function(){
+  const tr=catById("travel"),cm=curMonthIdx();
+  const savedTo=i=>tr?MK.slice(0,i+1).reduce((a,k,j)=>a+planFor(tr,j),0):0;
+  const tt=S.tx.filter(t=>t.cat==="trip");
+  const spentOf=id=>tt.filter(t=>t.sub===id).reduce((a,t)=>a+(+t.amount||0),0);
+  const allSpent=tt.reduce((a,t)=>a+(+t.amount||0),0);
+  const tp=travelPot();const transferred=tp.transferred;
+  const saved=savedTo(cm),bal=tp.balance;
+  const budgets=S.trips.reduce((a,t)=>a+(+t.budget||0),0),yearSave=savedTo(MK.length-1);
+  const rows=S.trips.slice().sort((a,b)=>a.start<b.start?-1:1).map(t=>{const sp=spentOf(t.id),b=t.budget===""?"":+t.budget;return `<tr><td><input value="${esc(t.name)}" data-change="tripf" data-id="${t.id}" data-f="name" style="width:200px"></td><td><input type="date" value="${t.start}" data-change="tripf" data-id="${t.id}" data-f="start"></td><td><input type="date" value="${t.end}" data-change="tripf" data-id="${t.id}" data-f="end"></td><td class="n"><input class="num" value="${t.budget}" data-change="tripf" data-id="${t.id}" data-f="budget" inputmode="decimal"></td><td class="n"><b>${fmt(sp)}</b></td>${b===""?"<td></td>":diffCell(b-sp)}<td style="min-width:110px">${b===""?"":pbar(sp,b)}</td><td><button class="x" data-click="delTrip" data-id="${t.id}">×</button></td></tr>`}).join("");
+  const un=tt.filter(t=>!S.trips.some(x=>x.id===t.sub)).reduce((a,t)=>a+(+t.amount||0),0);
+  const tl=tp.rows.map(r=>`<tr><td>${mLabel(r.k)}</td><td class="n">${fmt(r.s)}</td><td class="n">${r.bud?fmt(r.bud):""}</td><td class="n ${r.pbal<0?"bad":""}">${fmt(r.pbal)}</td><td class="n">${r.tf?fmt(r.tf):""}${r.tfAuto?` <span class="chip">${L("autoChip")}</span>`:""}</td><td class="n">${r.sp?fmt(r.sp):""}</td><td class="n ${r.abal<0?"bad":""}"><b>${fmt(r.abal)}</b></td></tr>`).join("");
+  return `<div class="grid"><div class="card"><h3>${L("savedSoFar")}</h3><div class="big">${fmt(transferred)} €</div><div class="muted small">${L("plannedSoFar")}: ${fmt(saved)} € (${L("savedNote")} ${mLabel(MK[cm])})</div></div>
+   <div class="card"><h3>${L("spentTrips")}</h3><div class="big">${fmt(allSpent)} €</div></div>
+   <div class="card"><h3>${L("potBalance")}</h3><div class="big ${bal<0?"bad":""}">${fmt(bal)} €</div></div>
+   <div class="card"><h3>${L("plannedBudgets")}</h3><div class="big">${fmt(budgets)} €</div><div class="muted small">${L("savingsYear")}: ${fmt(yearSave)} €</div></div></div>
+  <div class="card"><div class="scroll"><table class="t"><tr><th>${L("trip")}</th><th>${L("from")}</th><th>${L("to")}</th><th class="n">${L("tripBudget")}</th><th class="n">${L("spentM")}</th><th class="n">${L("leftT")}</th><th></th><th></th></tr>${rows}${un?`<tr><td class="muted">${L("unassigned")}</td><td></td><td></td><td></td><td class="n">${fmt(un)}</td><td colspan="3"></td></tr>`:""}</table></div>
+   <form class="form" data-submit="addTrip" style="margin-top:10px"><input name="name" placeholder="${L("newTrip")}" required><input type="date" name="start" required><input type="date" name="end" required><input class="num" name="budget" placeholder="€"><button class="btn sm">${L("addTrip")}</button></form><div class="hint">${L("tripsHint")}</div></div>
+  <div class="card"><h2>${L("potTimeline")}</h2><div class="scroll"><table class="t"><tr><th>${L("month")}</th><th class="n">${L("savedM")}</th><th class="n">${L("budgetsM")}</th><th class="n">${L("plannedBal")}</th><th class="n">${L("transferredM")}</th><th class="n">${L("spentM")}</th><th class="n">${L("actualBal")}</th></tr>${tl}</table></div></div>`;
+};
+P.myplan=function(){
+  const today=todayStr();const minMon=iso(mondayOf(parse(HABIT_START)));
+  if(ui.pwk==null)ui.pwk=iso(mondayOf(parse(today)));if(ui.pwk<minMon)ui.pwk=minMon;
+  const mon=parse(ui.pwk);if(ui.pm==null)ui.pm=curMonthIdx();const mi=ui.pm;
+  const mt=S.tasks.filter(t=>t.m===mi);
+  // goals
+  const groups={};for(const g of S.goals){const n=goalGroup(g);(groups[n]=groups[n]||[]).push(g)}
+  const gd=S.goals.filter(g=>g.st===2).length;
+  const hk2=ym(today);
+  const gchip=g=>{const hb=g.habit&&S.habits.find(h=>h.id===g.habit);if(hb){const s=monthStats(hb,hk2);return `<span class="chip" style="align-self:flex-start;${s.tg&&s.done>=s.tg?"color:var(--good)":""}">${mLabel(hk2,true)}: ${s.done}/${s.tg}</span>`}
+    const ts=mt.filter(t=>taskGoal(t)===g.id);return ts.length?`<span class="chip" style="align-self:flex-start">${mLabel(MK[mi],true)}: ${ts.filter(t=>t.st===2).length}/${ts.length} ${L("tasks").toLowerCase()}</span>`:""};
+  const order=["Career & learning","Health","Money","Travel","Life","Other"];
+  const goalsHtml=order.filter(n=>groups[n]).map(n=>`<h3 style="margin:12px 0 6px">${n}</h3><div class="ggrid">${groups[n].map(g=>`<div class="gcard ${g.st===2?"done":""}"><div class="row" style="justify-content:space-between;gap:6px;flex-wrap:nowrap;align-items:flex-start"><b style="font-size:13px">${esc(tx(g.text))}</b><button class="st st${g.st}" data-click="gst" data-id="${g.id}">${L("st")[g.st]}</button></div><div class="muted small">${esc(tx(g.deadline))}</div>${gchip(g)}</div>`).join("")}</div>`).join("");
+  // week habits
+  const days=[0,1,2,3,4,5,6].map(i=>addDays(mon,i));const mk=ym(iso(addDays(mon,3)));
+  const head=`<tr><th>${L("habit")}</th>${days.map(d=>`<th class="n" ${iso(d)===today?'style="color:var(--accent)"':""}>${WDL[d.getDay()]}<br><span class="small" style="font-weight:400">${d.getDate()}/${d.getMonth()+1}</span></th>`).join("")}<th class="n">${L("thisWeek")}</th><th class="n">${mLabel(mk,true)}</th></tr>`;
+  const row=h=>{const ws=weekStats(h,mon),ms=monthStats(h,mk);const f=hFreq(h);
+    const cells=days.map(d=>hEligible(h,d)?`<td class="c"><input type="checkbox" data-change="habit" data-k="${ym(iso(d))}" data-h="${h.id}" data-d="${d.getDate()}" ${hChecked(h,iso(d))?"checked":""}></td>`:`<td class="c" style="background:var(--line2)"></td>`).join("");
+    const wk=ws.tg==null?`<span class="muted">—</span>`:`<span class="${ws.tg&&ws.done>=ws.tg?"good":""}">${ws.done}/${ws.tg}</span>`;
+    const sub=f==="weekly"?` <span class="chip">${h.times||1}× ${L("perWeekS")}</span>`:f==="monthly"?` <span class="chip">${h.times||1}× ${L("perMonthS")}</span>`:"";
+    return `<tr><td>${esc(tx(h.name))}${sub}</td>${cells}<td class="n">${wk}</td><td class="n"><span class="${ms.tg&&ms.done>=ms.tg?"good":""}">${ms.done}/${ms.tg}</span></td></tr>`};
+  const grp=(lab,list)=>list.length?`<tr class="sec"><td colspan="10">${lab}</td></tr>`+list.map(row).join(""):"";
+  const H=S.habits;
+  const habitsHtml=`<div class="scroll"><table class="t hab">${head}${grp(L("dailyH"),H.filter(h=>hFreq(h)==="daily"))}${grp(L("weeklyH"),H.filter(h=>hFreq(h)==="weekly"))}${grp(L("monthlyH"),H.filter(h=>hFreq(h)==="monthly"))}</table></div>`;
+  // month tasks
+  const chips=MK.map((k,i)=>{const t=S.tasks.filter(x=>x.m===i),d=t.filter(x=>x.st===2).length;return `<button class="${i===mi?"on":""}" data-click="pm" data-i="${i}">${mLabel(k,true)} · ${d}/${t.length}</button>`}).join("");
+  const by={};for(const t of mt){const gid=taskGoal(t);(by[gid]=by[gid]||[]).push(t)}
+  const gopts=sel=>`<option value="">${L("noGoal")}</option>`+S.goals.map(g=>`<option value="${g.id}" ${g.id===sel?"selected":""}>${esc(tx(g.text))}</option>`).join("");
+  const trow=t=>`<div class="task ${t.st===2?"done":""}"><button class="st st${t.st}" data-click="tst" data-id="${t.id}">${L("st")[t.st]}</button><div class="tx">${esc(tx(t.text))}</div><input class="note" placeholder="${L("notes")}" value="${esc(t.note)}" data-change="tnote" data-id="${t.id}"><select data-change="tgoal" data-id="${t.id}" style="max-width:150px;font-size:12px">${gopts(taskGoal(t))}</select><button class="x" data-click="delTask" data-id="${t.id}">×</button></div>`;
+  const tasksHtml=S.goals.filter(g=>by[g.id]).map(g=>`<h3 style="margin:14px 0 2px">${esc(tx(g.text))}</h3>${by[g.id].map(trow).join("")}`).join("")+(by[""]?`<h3 style="margin:14px 0 2px">${L("otherTasks")}</h3>${by[""].map(trow).join("")}`:"");
+  const mDone=mt.filter(t=>t.st===2).length;
+  return `<details class="card" open><summary><h2 style="display:inline">${L("goals2027")} · ${gd}/${S.goals.length}</h2> <span class="muted small">(${L("clickHide")})</span></summary>${pbar(gd,S.goals.length)}${goalsHtml}</details>
+  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">${L("weekHabits")} · ${dLabel(mon)} – ${dLabel(addDays(mon,6))}</h2><div class="row"><button class="btn sm" data-click="pwk" data-d="-7">← ${L("prev")}</button><button class="btn sm" data-click="pwk" data-d="0">${L("thisWeek")}</button><button class="btn sm" data-click="pwk" data-d="7">${L("next")} →</button></div></div>${habitsHtml}
+   <form class="form" data-submit="addHabit2" style="margin-top:12px"><input name="name" placeholder="${L("addHabit")}" required><select name="freq"><option value="daily">${L("dailyH")}</option><option value="weekly">${L("weeklyH")}</option><option value="monthly">${L("monthlyH")}</option></select><input class="num s" name="times" placeholder="×" inputmode="numeric"><button class="btn sm">${L("add")}</button></form>
+   <div class="hint">${L("planHabitHint")} <a href="#" data-click="go" data-p="habits">${L("fullGrid")} →</a></div></div>
+  <div class="card"><h2>${L("monthTasks")} · ${mLabel(MK[mi])} · ${mDone}/${mt.length}</h2>${pbar(mDone,mt.length)}<div class="tabs" style="margin-top:10px">${chips}</div>${tasksHtml||`<div class="muted">${L("noTasks")}</div>`}
+   <form class="form" data-submit="addTask2" style="margin-top:12px"><input name="text" class="wide" style="flex:1" placeholder="${L("addTask")}" required><select name="goal">${gopts("")}</select><button class="btn primary">${L("add")}</button></form></div>`;
+};
+P.week=function(){
+  const W=S.weekPlan||[];if(!W.length)return `<div class="card muted">${L("noWeek")}</div>`;
+  const rows=W.filter(r=>r[0]!=="Every day").map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="wrap">${esc(r[1])}</td><td class="wrap">${esc(r[2])}</td><td class="wrap muted">${esc(r[3]||"")}</td></tr>`).join("");
+  const ev=W.find(r=>r[0]==="Every day");
+  return `<div class="card"><div class="scroll"><table class="t"><tr><th>${L("day")}</th><th>${L("morning")}</th><th>${L("evening")}</th><th>${L("notes")}</th></tr>${rows}${ev?`<tr><td><b>${L("everyDay")}</b></td><td class="wrap" colspan="3">${esc(ev[1])}</td></tr>`:""}</table></div></div>`;
+};
+P.backup=function(){
+  const st=fsState();const last=localStorage.getItem("plan2027_lastBackup");
+  const can="showSaveFilePicker" in window;
+  return `<div class="card"><h2>${L("bkTitle")}</h2>
+   <div class="kv">${can?"":"<!--"}<span class="muted">${L("status")}</span><span><span class="pill ${st==="on"?"ok":st==="off"?"warn":""}">● ${st==="on"?L("autoOn"):st==="off"?L("autoOff"):L("autoNone")}</span> ${fs.name?`<span class="chip">${esc(fs.name)}</span>`:""}</span>${can?"":"-->"}
+   <span class="muted">${L("lastBk")}</span><span>${last?new Date(+last).toLocaleString(S.lang==="ar"?"ar-EG":"en-GB"):L("never")}</span></div>
+   <div class="row" style="margin-top:14px">${can?(st==="off"?`<button class="btn primary" data-click="resume">${L("resume")}</button>`:`<button class="btn ${st==="on"?"":"primary"}" data-click="link">${L("linkFile")}</button>`):""}
+   <button class="btn" data-click="download">${L("downloadX")}</button><button class="btn" data-click="import">${L("importX")}</button></div>
+   ${can?"":`<div class="banner" style="margin-top:12px">${IS_IOS?L("iosBackup"):L("noFs")}</div>`}
+   <p class="hint">${L("bkHint1")}</p><p class="hint">App version ${APP_VERSION}</p>${can?`<p class="hint">${L("bkHint2")}</p>`:""}<p class="hint">${L("bkHint3")}</p></div>
+   <div class="card"><button class="btn danger" data-click="reset">${L("reset")}</button></div>`;
+};
+
+/* ---------------- charts ---------------- */
+const chartIds=()=>S.cats.filter(c=>!NO_CHART.has(c.id)&&!c.monthly).map(c=>c.id).concat(["trip"]);
+function niceMax(v){if(v<=0)return 100;const p=Math.pow(10,Math.floor(Math.log10(v)));const n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
+const fmtAxis=v=>v>=10000?Math.round(v/1000)+"K":Math.round(v).toLocaleString("en-US");
+function colChart(vals,plans,labels,tips){
+  const W=560,H=190,pl=44,pr=8,pt=12,pb=24,iw=W-pl-pr,ih=H-pt-pb,n=vals.length;
+  const max=niceMax(Math.max(10,...vals,...plans));const y=v=>pt+ih-v/max*ih;
+  const slot=iw/n,bw=Math.max(2,Math.min(24,slot*0.6));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  [0,max/2,max].forEach(t=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/><text x="${pl-6}" y="${y(t)+3}" text-anchor="end">${fmtAxis(t)}</text>`});
+  vals.forEach((v,i)=>{const cx=pl+slot*i+slot/2,x=cx-bw/2,base=pt+ih;
+    if(v>0){const top=y(v),r=Math.min(4,bw/2,base-top);s+=`<path d="M${x},${base}V${top+r}Q${x},${top} ${x+r},${top}H${x+bw-r}Q${x+bw},${top} ${x+bw},${top+r}V${base}Z" fill="var(--s1)"/>`}
+    if(plans[i]>0){const py=y(plans[i]),tw=Math.min(slot*0.92,bw+10);s+=`<line x1="${cx-tw/2}" x2="${cx+tw/2}" y1="${py}" y2="${py}" stroke="var(--panel)" stroke-width="4" stroke-linecap="round"/><line x1="${cx-tw/2}" x2="${cx+tw/2}" y1="${py}" y2="${py}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`}
+    if(labels[i])s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${esc(labels[i])}</text>`;
+    s+=`<rect x="${pl+slot*i}" y="${pt}" width="${slot}" height="${ih}" fill="transparent" data-tip="${esc(tips[i])}"/>`});
+  return `<div class="chart">${s}</svg></div>`;
+}
+function weekLines(vals,plans,labels,tips,mk){
+  const W=560,H=190,pl=44,pr=8,pt=12,pb=24,iw=W-pl-pr,ih=H-pt-pb,n=vals.length;
+  const max=niceMax(Math.max(1,...vals.filter(v=>v!=null),...plans));const y=v=>pt+ih-v/max*ih;const slot=iw/n;const x=i=>pl+slot*i+slot/2;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  [0,max/2,max].forEach(t=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/><text x="${pl-6}" y="${y(t)+3}" text-anchor="end">${fmtAxis(t)}</text>`});
+  const path=arr=>{let d="";arr.forEach((v,i)=>{if(v==null){return}const brk=i===0||mk[i]!==mk[i-1]||arr[i-1]==null;d+=(brk?"M":"L")+x(i).toFixed(1)+","+y(v).toFixed(1)});return d};
+  mk.forEach((m,i)=>{if(i>0&&m!==mk[i-1])s+=`<line x1="${pl+slot*i}" x2="${pl+slot*i}" y1="${pt}" y2="${pt+ih}" stroke="var(--grid)" stroke-width="1"/>`});
+  s+=`<path d="${path(plans)}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  s+=`<path d="${path(vals)}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  vals.forEach((v,i)=>{if(v!=null&&v>0)s+=`<circle cx="${x(i)}" cy="${y(v)}" r="2.5" fill="var(--s1)"/>`;
+    if(labels[i])s+=`<text x="${pl+slot*i}" y="${H-8}" text-anchor="start">${esc(labels[i])}</text>`;
+    s+=`<rect x="${pl+slot*i}" y="${pt}" width="${slot}" height="${ih}" fill="transparent" data-tip="${esc(tips[i])}"/>`});
+  return `<div class="chart">${s}</svg></div>`}
+function hbars(items){
+  if(!items.length)return `<div class="muted">${L("noData")}</div>`;
+  const max=Math.max(...items.map(i=>i.value)),tot=items.reduce((a,b)=>a+b.value,0);
+  return `<div class="hb">`+items.map(i=>{const pc=Math.round(i.value/tot*100);return `<div>${esc(i.label)}</div><div class="tr" data-tip="${esc(i.label)}: ${fmt(i.value)} € (${pc}%)"><i style="width:${Math.max(1,i.value/max*100)}%"></i></div><div class="v">${fmt(i.value)} € <span class="muted small">${pc}%</span></div>`}).join("")+`</div>`;
+}
+function chartsPage(){
+  const mode=ui.cmode||"monthly",per=ui.cper||"all";
+  const inPer=t=>per==="all"?MK.includes(mkey(t.date)):mkey(t.date)===per;
+  const txs=allTx().filter(inPer);
+  const perOpts=`<option value="all" ${per==="all"?"selected":""}>${L("allYear")}</option>`+MK.map(k=>`<option value="${k}" ${per===k?"selected":""}>${mLabel(k)}</option>`).join("");
+  const top=`<div class="card"><div class="row" style="justify-content:space-between"><div class="tabs" style="margin:0">${["monthly","weekly"].map(k=>`<button class="${mode===k?"on":""}" data-click="cmode" data-v="${k}">${L(k)}</button>`).join("")}</div><label class="row small muted">${L("period")} <select data-change="cper">${perOpts}</select></label></div><div class="hint">${L("chartsHint")}</div></div>`;
+  const where=`<div class="card"><h2>${L("whereMoney")}</h2>${hbars(chartIds().map(id=>({label:catName(id),value:sumTx(txs,id)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value))}</div>`;
+  const subCards=S.cats.filter(c=>c.subs&&c.subs.length).map(c=>{const list=txs.filter(t=>t.cat===c.id);const m={};for(const t of list){const k=t.sub||L("unspecified");m[k]=(m[k]||0)+(+t.amount||0)}
+    return `<div class="card"><h2>${esc(tx(c.name))} · ${L("byType")}</h2>${hbars(Object.entries(m).map(([label,value])=>({label,value})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value))}</div>`}).join("");
+  const tm={};for(const t of txs.filter(t=>t.cat==="trip")){const k=tripName(t.sub)||L("unassigned");tm[k]=(tm[k]||0)+(+t.amount||0)}
+  const tripCard=`<div class="card"><h2>${L("perTrip")}</h2>${hbars(Object.entries(tm).map(([label,value])=>({label,value})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value))}</div>`;
+  const bm={};for(const t of txs.filter(t=>t.cat==="bigPurchases")){const k=purchName(t.sub)||L("unspecified");bm[k]=(bm[k]||0)+(+t.amount||0)}
+  const bpCard=Object.keys(bm).length?`<div class="card"><h2>${L("perPurchase")}</h2>${hbars(Object.entries(bm).map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value))}</div>`:"";
+  const hasM=MK.map((k,i)=>hasLogs(i));
+  const thu=w=>mkey(iso(addDays(w,3)));
+  const multiples=chartIds().map(id=>{
+    let vals,plans,labels,tips;
+    if(mode==="monthly"){vals=MK.map((k,i)=>sumTx(monthTx(i),id));plans=MK.map((k,i)=>catPlan(id,i));labels=MK.map(k=>k.endsWith("-12")?mLabel(k,true):MN.en[+k.slice(5)-1]);
+      tips=MK.map((k,i)=>`${mLabel(k)}\n${L("legendSpent")}: ${fmt(vals[i])} €\n${L("legendPlan")}: ${fmt(plans[i])} €`)}
+    else{const cw=curWeek();const idx=per==="all"?WEEKS.map((w,k)=>k).filter(k=>k<=cw&&k>cw-8):WEEKS.map((w,k)=>k).filter(k=>thu(WEEKS[k])===per);
+      const ws=idx.map(k=>WEEKS[k]);vals=ws.map(w=>sumTx(txIn(w,addDays(w,6)),id));plans=ws.map(w=>rangePlan(id,w,7));labels=ws.map(w=>w.getDate()+"/"+(w.getMonth()+1));
+      tips=ws.map((w,k)=>`${L("weekOf")} ${dLabel(w)} – ${dLabel(addDays(w,6))}\n${L("legendSpent")}: ${fmt(vals[k])} €\n${L("legendPlan")}: ${fmt(plans[k])} €`)}
+    const months=hasM.filter(Boolean).length;const spent=MK.reduce((a,k,i)=>a+(hasM[i]?sumTx(monthTx(i),id):0),0);const pl=MK.reduce((a,k,i)=>a+(hasM[i]?catPlan(id,i):0),0);const d=pl-spent;
+    const vs=(months&&id!=="trip")?`<span><b class="${d<0?"bad":"good"}">${fmt(Math.abs(d))} € ${d<0?L("overPlan"):L("underPlan")}</b>${L("vsPlan")}</span>`:"";
+    return `<div class="card"><h2>${esc(catName(id))}</h2><div class="stat"><span><b>${fmt(spent)} €</b>${L("total")}</span><span><b>${months?fmt(spent/months):"–"} €</b>${L("avgMonth")}</span>${vs}</div>
+      <div class="legend"><span><i class="sw"></i>${L("legendSpent")}</span><span><i class="sw tick"></i>${L("legendPlan")}</span>${mode==="weekly"?`<span>${per==="all"?L("last8"):mLabel(per)}</span>`:""}</div>${colChart(vals,plans,labels,tips)}</div>`}).join("");
+  return top+`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">${where}${subCards}${tripCard}${bpCard}</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr))">${multiples}</div>`;
+}
+const TIP=document.getElementById("tip");
+document.addEventListener("mousemove",e=>{const el=e.target.closest&&e.target.closest("[data-tip]");if(!el){TIP.style.display="none";return}TIP.textContent=el.getAttribute("data-tip");TIP.style.display="block";const w=TIP.offsetWidth,h=TIP.offsetHeight;TIP.style.left=Math.min(window.innerWidth-w-8,e.clientX+12)+"px";TIP.style.top=(e.clientY+16+h>window.innerHeight?e.clientY-h-10:e.clientY+16)+"px"});
+/* ---------------- actions ---------------- */
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)}
+const byId=(arr,id)=>arr.find(x=>x.id===id);
+const A={
+ go(e){ui.page=e.dataset.p;render();window.scrollTo(0,0)},
+ lang(){S.lang=S.lang==="ar"?"en":"ar";save();render()},
+ em(e){const d=+e.dataset.d;ui.emonth=d===0?curMonthIdx():Math.max(0,Math.min(MK.length-1,(ui.emonth??curMonthIdx())+d));render()},
+ wk(e){const d=+e.dataset.d;ui.week=d===0?curWeek():Math.max(0,Math.min(WEEKS.length-1,ui.week+d));render()},
+ delTx(e){S.tx=S.tx.filter(t=>t.id!==e.dataset.id);save();render()},
+ txf(e){const t=byId(S.tx,e.dataset.id);const f=e.dataset.f;if(f==="amount"){const v=num(e.value);if(v==="")return render();t.amount=v}else{t[f]=e.value;if(f==="cat"){t.sub="";if(!PLX_IDS.has(t.cat))delete t.plx}}save();render()},
+ txplx(e){const t=byId(S.tx,e.dataset.id);if(e.checked)t.plx=true;else delete t.plx;save();render()},
+ plxf(e){const v=num(e.value);S.pluxee[e.dataset.f]=v===""?0:v;save();render()},
+ bview(e){ui.bview=e.dataset.v;render()},
+ etab(e){ui.etab=e.dataset.v;render()},
+ tripf(e){const t=byId(S.trips,e.dataset.id);const f=e.dataset.f;t[f]=f==="budget"?num(e.value):e.value;save();render()},
+ delTrip(e){S.trips=S.trips.filter(t=>t.id!==e.dataset.id);save();render()},
+ hday(e){const h=byId(S.habits,e.dataset.id);const d=+e.dataset.d;h.days=h.days.includes(d)?h.days.filter(x=>x!==d):h.days.concat(d);save();render()},
+ hname(e){byId(S.habits,e.dataset.id).name=e.value;save();render()},
+ cmode(e){ui.cmode=e.dataset.v;render()},
+ cper(e){ui.cper=e.value;render()},
+ qaCat(e){const f=e.closest("form");const pl=f.querySelector("[data-plx]");if(pl)pl.style.display=PLX_IDS.has(e.value)?"":"none";const lab=f.querySelector("[data-sublabel]");const c=e.value;if(!hasTypes(c)){lab.style.display="none";lab.innerHTML="";return}lab.style.display="";lab.innerHTML=`<span>${L(subLabel(c))}</span>`+subControl(c,f.date.value)},
+ qaPsel(e){const n=e.parentNode.querySelector("[name=subnew]");const on=e.value==="__new";n.style.display=on?"":"none";n.required=on;if(on)n.focus()},
+ qaSub(e){if(e.value!=="__new")return;const f=e.closest("form");const cid=f.cat.value;const n=(prompt(L(cid==="trip"?"newTrip":cid==="bigPurchases"?"newPurchase":"newSub"))||"").trim();if(!n){e.value="";return}
+   if(cid==="trip"){const t={id:uid(),name:n,start:f.date.value,end:f.date.value,budget:""};S.trips.push(t);save();e.innerHTML=subOptions(cid,t.id)}else if(cid==="bigPurchases"){const x={id:uid(),name:n,price:0,month:+(f.date.value.slice(5,7))||12,timing:L("addedFromLog"),bought:true,actual:"",extra:true};S.purchases.push(x);save();e.innerHTML=subOptions(cid,x.id)}else{const c=catById(cid);if(!c.subs.includes(n))c.subs.push(n);save();e.innerHTML=subOptions(cid,n)}},
+ dlCat(e){ui.dlCat=e.value;render()},
+ dlRen(e){const c=ui.dlCat||"hobbies";const v=e.value.trim();if(!v)return render();
+   if(c==="bigPurchases"){const x=byId(S.purchases,e.dataset.k);if(x)x.name=v}
+   else{const cat=catById(c);const i=+e.dataset.k;const old=cat.subs[i];if(cat.subs.some((s,j)=>j!==i&&s.toLowerCase()===v.toLowerCase())){toast(L("dlDup"));return render()}cat.subs[i]=v;for(const t of S.tx)if(t.cat===c&&t.sub===old)t.sub=v}
+   save();render()},
+ dlDel(e){const c=ui.dlCat||"hobbies";
+   if(c==="bigPurchases"){const id=e.dataset.k;const used=S.tx.filter(t=>t.cat==="bigPurchases"&&t.sub===id);if(used.length&&!confirm(L("dlDelUsed")))return;for(const t of used)t.sub="";S.purchases=S.purchases.filter(x=>x.id!==id)}
+   else{const cat=catById(c);cat.subs.splice(+e.dataset.k,1)}
+   save();render()},
+ pwk(e){const d=+e.dataset.d;ui.pwk=d===0?iso(mondayOf(parse(todayStr()))):iso(addDays(parse(ui.pwk),d));render()},
+ pm(e){ui.pm=+e.dataset.i;render()},
+ tgoal(e){byId(S.tasks,e.dataset.id).goal=e.value;save();render()},
+ gtab(e){ui.gtab=e.dataset.v;render()},
+ gday(e){ui.gday=e.dataset.v;render()},
+ gcday(e){ui.gcday=e.dataset.v;render()},
+ gdate(e){ui.gdate=e.value||null;render()},
+ exf(e){const x=S.gym.program.flatMap(d=>d.ex).find(x=>x.id===e.dataset.id);if(!x)return;x[e.dataset.f]=e.value;save()},
+ exPause(e){const x=S.gym.program.flatMap(d=>d.ex).find(x=>x.id===e.dataset.id);x.active=false;save();render()},
+ exResume(e){const x=S.gym.program.flatMap(d=>d.ex).find(x=>x.id===e.dataset.id);x.active=true;save();render()},
+ exDel(e){if(!confirm(L("confirmDelEx")))return;for(const d of S.gym.program)d.ex=d.ex.filter(x=>x.id!==e.dataset.id);S.gym.wlog=S.gym.wlog.filter(l=>l.ex!==e.dataset.id);save();render()},
+ delSession(e){if(!confirm(L("confirmDelSession")))return;S.gym.wlog=S.gym.wlog.filter(l=>!(l.day===ui.gday&&l.date===e.dataset.d));save();render()},
+ delSubcat(e){const c=catById(e.dataset.id);c.subs.splice(+e.dataset.i,1);save();render()},
+ plan(e){const c=catById(e.dataset.id);const v=num(e.value);c.plan[+e.dataset.i]=v===""?0:v;save();render()},
+ salm(e){const v=num(e.value);S.salaryM[+e.dataset.i]=v===""?0:v;save();render()},
+ invp(e){const v=num(e.value);S.investPlan[+e.dataset.i]=v===""?0:v;save();render()},
+ sub(e){const s=byId(S.subs,e.dataset.id);const f=e.dataset.f;if(f==="amount"){const v=num(e.value);s.amount=v===""?0:v}else if(f==="cycle"){s.cycle=e.value;if(e.value==="yearly"&&!s.month)s.month=1}else if(f==="month")s.month=+e.value;else s.name=e.value;save();render()},
+ delSub(e){S.subs=S.subs.filter(s=>s.id!==e.dataset.id);save();render()},
+ delCat(e){const id=e.dataset.id;if(S.tx.some(t=>t.cat===id)&&!confirm(L("confirmReset")))return;S.cats=S.cats.filter(c=>c.id!==id);save();render()},
+ tmonth(e){ui.tmonth=+e.dataset.i;render()},
+ tst(e){const t=byId(S.tasks,e.dataset.id);t.st=(t.st+1)%3;save();render()},
+ tnote(e){byId(S.tasks,e.dataset.id).note=e.value;save()},
+ delTask(e){S.tasks=S.tasks.filter(t=>t.id!==e.dataset.id);save();render()},
+ gst(e){const g=byId(S.goals,e.dataset.id);g.st=(g.st+1)%3;save();render()},
+ gnote(e){byId(S.goals,e.dataset.id).note=e.value;save()},
+ hmonth(e){ui.hmonth=e.value;render()},
+ habit(e){const k=e.dataset.k,h=e.dataset.h,d=+e.dataset.d;S.checks[k]=S.checks[k]||{};let a=S.checks[k][h]||[];a=e.checked?[...new Set(a.concat(d))].sort((x,y)=>x-y):a.filter(x=>x!==d);S.checks[k][h]=a;save();render()},
+ htarget(e){byId(S.habits,e.dataset.id).target=num(e.value);save();render()},
+ delHabit(e){S.habits=S.habits.filter(h=>h.id!==e.dataset.id);save();render()},
+ gtarget(e){const f=e.dataset.f;S.gym.target[f]=f==="notes"?e.value:num(e.value);save();render()},
+ gact(e){const k=e.dataset.k;S.gym.act[k]=S.gym.act[k]||{};S.gym.act[k][e.dataset.f]=num(e.value);save();render()},
+ lift(e){const x=byId(S.gym.lifts,e.dataset.id);const f=e.dataset.f;x[f]=f==="name"?e.value:num(e.value);save();render()},
+ liftv(e){const x=byId(S.gym.lifts,e.dataset.id);const v=num(e.value);if(v==="")delete x.vals[e.dataset.m];else x.vals[e.dataset.m]=v;save();render()},
+ delLift(e){S.gym.lifts=S.gym.lifts.filter(x=>x.id!==e.dataset.id);save();render()},
+ vbook(e){byId(S.vac.rows,e.dataset.id).booked=e.checked;save();render()},
+ delCash(e){S.cashUses=S.cashUses.filter(u=>u.id!==e.dataset.id);save();render()},
+ wfaTotal(e){const v=num(e.value);S.vac.wfa.total=v===""?0:v;save();render()},
+ wfaf(e){const u=byId(S.vac.wfa.uses,e.dataset.id);if(e.dataset.f==="days"){const v=num(e.value);u.days=v===""?0:v}else u.label=e.value;save();render()},
+ delWfa(e){S.vac.wfa.uses=S.vac.wfa.uses.filter(u=>u.id!==e.dataset.id);save();render()},
+ vnum(e){const v=num(e.value);S.vac[e.dataset.f]=v===""?0:v;save();render()},
+ pf(e){const p=byId(S.purchases,e.dataset.id);const f=e.dataset.f;if(f==="name")p.name=e.value;else if(f==="month")p.month=+e.value;else{const v=num(e.value);p[f]=f==="actual"?v:(v===""?0:v)}save();render()},
+ pbought(e){byId(S.purchases,e.dataset.id).bought=e.checked;save();render()},
+ delP(e){S.purchases=S.purchases.filter(p=>p.id!==e.dataset.id);save();render()},
+ bst(e){const b=byId(S.books,e.dataset.id);b.st=(b.st+1)%3;save();render()},
+ bf(e){byId(S.books,e.dataset.id)[e.dataset.f]=e.value;save()},
+ link(){linkFile()},resume(){resumeFs()},download(){downloadX()},
+ import(){document.getElementById("importFile").click()},
+ reset(){if(!confirm(L("confirmReset")))return;S=migrate(initialState());save();render()}
+};
+const F={
+ addTx(f){const amt=num(f.amount.value);if(amt==="")return;const cat=f.cat.value;let sub=(f.sub&&f.sub.value&&f.sub.value!=="__new")?f.sub.value.trim():"";
+   let newItem="";
+   if(cat!=="bigPurchases"&&cat!=="trip"&&f.sub&&f.sub.value==="__new"){sub=((f.subnew&&f.subnew.value)||"").trim();if(!sub)return}
+   if(cat==="bigPurchases"&&f.sub&&f.sub.value==="__new"){const nm=((f.subnew&&f.subnew.value)||"").trim();if(!nm)return;const m=S.purchases.find(p=>tx(p.name).toLowerCase()===nm.toLowerCase());
+     if(m)sub=m.id;else{const d=f.date.value;const x={id:uid(),name:nm,price:0,month:d.startsWith("2027")?+d.slice(5,7):1,timing:L("addedFromLog"),bought:true,actual:"",extra:true};S.purchases.push(x);newItem=nm;sub=x.id}}
+   else if(cat==="bigPurchases"){}
+   else if(sub&&cat!=="trip"){const c=catById(cat);if(c){c.subs=c.subs||[];const m=c.subs.find(s=>s.toLowerCase()===sub.toLowerCase());if(m)sub=m;else c.subs.push(sub)}}const plx=PLX_IDS.has(cat)&&!!(f.plx&&f.plx.checked);if(PLX_IDS.has(cat))ui.lastPlx=plx;S.tx.push(Object.assign({id:uid(),date:f.date.value,cat:f.cat.value,sub,amount:amt,note:f.note.value.trim()},plx?{plx:true}:{}));ui.lastCat=f.cat.value;ui.lastDate=f.date.value===todayStr()?null:f.date.value;save();
+   if(ui.page==="expenses"){const m2=MK.indexOf(mkey(f.date.value));if(m2>=0)ui.emonth=m2}render();toast((newItem?L("addedPurchase")+": "+newItem:L("added"))+(plx?" · Up":"")+(fsState()!=="on"&&("showSaveFilePicker" in window)?" · "+L("notBacked"):""));const a=document.querySelector('[name=amount]');if(a)a.focus()},
+ addSub(f){const s={id:uid(),name:f.name.value.trim(),amount:num(f.amount.value)||0};if(f.cycle.value==="yearly"){s.cycle="yearly";s.month=+MK[curMonthIdx()].slice(5)}S.subs.push(s);save();render()},
+ addCat(f){const v=num(f.amount.value)||0;S.cats.push({id:"c_"+uid(),name:f.name.value.trim(),monthly:f.monthly.checked,plan:MK.map(()=>v),custom:true});save();render()},
+ addTask(f){S.tasks.push({id:uid(),m:ui.tmonth,text:f.text.value.trim(),st:0,note:""});save();render()},
+ addHabit(f){S.habits.push({id:uid(),name:f.name.value.trim(),days:[0,1,2,3,4,5,6]});save();render()},
+ addLift(f){S.gym.lifts.push({id:uid(),name:f.name.value.trim(),start:"",inc:"",vals:{}});save();render()},
+ dlAdd(f){const c=ui.dlCat||"hobbies";const n=f.name.value.trim();if(!n)return;
+   if(c==="bigPurchases"){if(!S.purchases.some(x=>tx(x.name).toLowerCase()===n.toLowerCase()))S.purchases.push({id:uid(),name:n,price:0,month:1,timing:L("addedFromLog"),bought:true,actual:"",extra:true})}
+   else{const cat=catById(c);cat.subs=cat.subs||[];if(!cat.subs.some(s=>s.toLowerCase()===n.toLowerCase()))cat.subs.push(n)}
+   save();render()},
+ addHabit2(f){const fr=f.freq.value;S.habits.push({id:uid(),name:f.name.value.trim(),days:[0,1,2,3,4,5,6],freq:fr,times:fr==="daily"?undefined:(num(f.times.value)||1)});save();render()},
+ addTask2(f){const t={id:uid(),m:ui.pm??curMonthIdx(),text:f.text.value.trim(),st:0,note:""};if(f.goal.value)t.goal=f.goal.value;S.tasks.push(t);save();render()},
+ saveSession(f){const day=S.gym.program.find(d=>d.id===ui.gday);const date=ui.gdate||todayStr();let n=0;
+   for(const ex of day.ex.filter(x=>x.active!==false)){const el=f["w_"+ex.id];if(!el)continue;const v=num(el.value);const i=S.gym.wlog.findIndex(l=>l.ex===ex.id&&l.date===date);
+     if(v===""){if(i>=0)S.gym.wlog.splice(i,1);continue}
+     if(i>=0){S.gym.wlog[i].w=v;delete S.gym.wlog[i].base}else S.gym.wlog.push({id:uid(),date,day:day.id,ex:ex.id,w:v});n++}
+   save();render();toast(n?L("sessionSaved")+" ("+n+")":L("nothingSaved"))},
+ addEx(f){const day=S.gym.program.find(d=>d.id===ui.gday);day.ex.push({id:uid(),name:f.name.value.trim(),sets:f.sets.value.trim(),note:"",active:true});save();render()},
+ addSubcat(f){const c=catById(f.cat.value);const n=f.name.value.trim();if(!c||!n)return;c.subs=c.subs||[];if(!c.subs.includes(n))c.subs.push(n);save();render()},
+ addCash(f){const a=num(f.amount.value);if(a==="")return;S.cashUses.push({id:uid(),date:f.date.value,what:f.what.value.trim(),amount:a});save();render()},
+ addWfa(f){S.vac.wfa.uses.push({id:uid(),label:f.label.value.trim(),days:num(f.days.value)||0});save();render()},
+ addTrip(f){S.trips.push({id:uid(),name:f.name.value.trim(),start:f.start.value,end:f.end.value,budget:num(f.budget.value)});save();render()},
+ salAll(f){const v=num(f.v.value);if(v==="")return;for(let i=+f.from.value;i<MK.length;i++)S.salaryM[i]=v;save();render();toast(L("saved"))},
+ addP(f){S.purchases.push({id:uid(),name:f.name.value.trim(),price:num(f.price.value)||0,month:12,timing:"",bought:false,actual:""});save();render()}
+};
+document.addEventListener("click",ev=>{const el=ev.target.closest("[data-click]");if(!el)return;ev.preventDefault();const fn=A[el.dataset.click];if(fn)fn(el,ev)});
+document.addEventListener("change",ev=>{const el=ev.target.closest("[data-change]");if(!el)return;const fn=A[el.dataset.change];if(fn)fn(el,ev)});
+document.addEventListener("submit",ev=>{const f=ev.target.closest("[data-submit]");if(!f)return;ev.preventDefault();const fn=F[f.dataset.submit];if(fn)fn(f)});
+document.getElementById("importFile").addEventListener("change",async ev=>{const file=ev.target.files[0];ev.target.value="";if(!file)return;try{await importFile(file)}catch(e){console.error(e);alert(L("badFile"))}});
+
+/* ---------------- Excel (xlsx) writer ---------------- */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function concat(arrs){const n=arrs.reduce((a,b)=>a+b.length,0),o=new Uint8Array(n);let p=0;for(const a of arrs){o.set(a,p);p+=a.length}return o}
+function zip(files){
+  const enc=new TextEncoder();const parts=[],cen=[];let off=0;
+  for(const f of files){const nm=enc.encode(f.name),d=typeof f.data==="string"?enc.encode(f.data):f.data,crc=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,d);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length}
+  const cs=cen.reduce((a,b)=>a+b.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return concat(parts.concat(cen,[new Uint8Array(e.buffer)]));
+}
+const xesc=s=>String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function colName(i){let s="";i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+function sheetXml(sh){
+  let x=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"${sh.rtl?' rightToLeft="1"':""}>`;
+  if(sh.freeze)x+=`<pane ySplit="${sh.freeze}" topLeftCell="A${sh.freeze+1}" activePane="bottomLeft" state="frozen"/>`;
+  x+=`</sheetView></sheetViews>`;
+  if(sh.widths)x+="<cols>"+sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")+"</cols>";
+  x+="<sheetData>";
+  sh.rows.forEach((row,ri)=>{x+=`<row r="${ri+1}">`;(row||[]).forEach((c,ci)=>{let v=c,s=0;if(c&&typeof c==="object"){v=c.v;s=c.s||0}const r=colName(ci)+(ri+1);if(v==null||v===""){if(s)x+=`<c r="${r}" s="${s}"/>`;return}
+    if(typeof v==="number"&&isFinite(v))x+=`<c r="${r}" s="${s||2}"><v>${Math.round(v*100)/100}</v></c>`;else{const ss=s||sh.ts||0;x+=`<c r="${r}" t="inlineStr"${ss?` s="${ss}"`:""}><is><t xml:space="preserve">${xesc(v)}</t></is></c>`}});x+="</row>"});
+  return x+"</sheetData></worksheet>";
+}
+const STYLES=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0"/><numFmt numFmtId="165" formatCode="0%"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font><font><b/><sz val="15"/><color rgb="FF1F3864"/><name val="Arial"/></font></fonts><fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3864"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD9E1F2"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFC6EFCE"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFC7CE"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD0D0D0"/></left><right style="thin"><color rgb="FFD0D0D0"/></right><top style="thin"><color rgb="FFD0D0D0"/></top><bottom style="thin"><color rgb="FFD0D0D0"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="14"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"/><xf numFmtId="164" fontId="2" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="0" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="164" fontId="2" fillId="6" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1"/><xf numFmtId="0" fontId="0" fillId="6" borderId="1" xfId="0" applyFill="1" applyBorder="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+function buildXlsx(sheets){
+  const files=[];
+  files.push({name:"[Content_Types].xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`});
+  files.push({name:"_rels/.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`});
+  files.push({name:"xl/workbook.xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xesc(s.name.replace(/[\[\]:*?\/\\]/g," ").slice(0,31))}" sheetId="${i+1}"${s.hidden?' state="hidden"':""} r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`});
+  files.push({name:"xl/_rels/workbook.xml.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`});
+  files.push({name:"xl/styles.xml",data:STYLES});
+  sheets.forEach((s,i)=>files.push({name:`xl/worksheets/sheet${i+1}.xml`,data:sheetXml(s)}));
+  return zip(files);
+}
+const H=v=>({v,s:1}),B=v=>({v,s:3}),SEC=v=>({v,s:5}),TT=v=>({v,s:8}),NB=v=>({v,s:4}),YN=v=>({v,s:10}),PCT=v=>({v,s:11});
+const D=v=>(v===""||v==null)?"":{v,s:v>0.5?6:v<-0.5?7:2};
+const STC=t=>t===2?{v:L("st")[2],s:12}:t===1?{v:L("st")[1],s:13}:L("st")[0];
+const secRow=(label,n)=>[SEC(label)].concat(Array(n).fill(SEC("")));
+function workbookSheets(){
+  const sh=[];const cm=curMonthIdx();const MKL=MK.map(k=>mLabel(k));
+  const hasM=MK.map((k,i)=>hasLogs(i));
+  const tp=travelPot();const pp=purchPotRows();
+  const avail=(+S.vac.entitle||0)+(+S.vac.carried||0)-S.vac.rows.reduce((a,r)=>a+(+r.bal||0),0);
+  const wfaLeft=(+S.vac.wfa.total||0)-S.vac.wfa.uses.reduce((a,u)=>a+(+u.days||0),0);
+  // ---- Summary
+  const sr=[[TT("2027 Plan — backup "+todayStr())],[],[H("Item"),H("Value")],
+    ["Net salary ("+mLabel(MK[cm])+")",NB(salaryOf(cm))],["Investing plan ("+mLabel(MK[cm])+")",NB(investPlan(cm))],["Extra cash available",YN(cashBalance())],
+    ["Travel pot balance (transferred − spent on trips)",D(tp.balance)],["Purchases pot at end of 2027",D(pp[pp.length-1].bal)],["Saved on deals",D(dealsSaved())],["Up card balance",YN(pluxeeBalance())],
+    ["Leave days left",NB(avail)],["Work from anywhere days left",NB(wfaLeft)],
+    ["Goals done",S.goals.filter(g=>g.st===2).length+" / "+S.goals.length],["Tasks done",S.tasks.filter(t=>t.st===2).length+" / "+S.tasks.length],[],
+    [H("Month"),H("Salary"),H("Spending plan"),H("Spent"),H("Difference (plan − spent)"),H("Investing plan"),H("Invested"),H("Extra cash")]];
+  MK.forEach((k,i)=>{const pl=spendIds().reduce((a,id)=>a+catPlan(id,i),0);const sp=spendIds().reduce((a,id)=>a+sumTx(monthTx(i),id),0);const c=cashRow(i);
+    sr.push([MKL[i],salaryOf(i),pl,hasM[i]?sp:"",hasM[i]?D(pl-sp):"",investPlan(i),hasM[i]?sumTx(monthTx(i),"investing"):"",(c.has||c.deals)?D(c.total):""])});
+  sh.push({name:"Summary",ts:9,widths:[44,14,15,13,20,15,13,13],rows:sr});
+  // ---- Budget
+  const n=MK.length+1;const br=[[H("Item")].concat(MKL.map(H),[H("Total")])];
+  const tot=a=>a.reduce((x,y)=>x+(+y||0),0);
+  const line=(label,vals,bold)=>{const r=[bold?B(label):label].concat(vals.map(v=>bold&&v!==""?NB(v):v));r.push(bold?NB(tot(vals)):tot(vals));return r};
+  br.push(secRow("PLAN",n));
+  br.push(line(L("salary"),MK.map((k,i)=>salaryOf(i)),true));
+  br.push(line(L("investing"),MK.map((k,i)=>investPlan(i)),true));
+  for(const c of S.cats)br.push(line(tx(c.name),MK.map((k,i)=>planFor(c,i))));
+  br.push([B(L("unalloc"))].concat(MK.map((k,i)=>D(unalloc(i))),[D(MK.reduce((a,k,i)=>a+unalloc(i),0))]));
+  br.push([],secRow("ACTUAL (from your expenses)",n));
+  for(const id of allIds())br.push(line(catName(id),MK.map((k,i)=>hasM[i]?sumTx(monthTx(i),id):"")));
+  br.push(line(L("totalSpend"),MK.map((k,i)=>hasM[i]?spendIds().reduce((a,id)=>a+sumTx(monthTx(i),id),0):""),true));
+  br.push([],secRow("DIFFERENCE (plan − actual): green = under plan, red = over",n));
+  for(const id of spendIds()){const v=MK.map((k,i)=>hasM[i]?catPlan(id,i)-sumTx(monthTx(i),id):"");br.push([catName(id)].concat(v.map(D),[D(tot(v))]))}
+  {const v=MK.map((k,i)=>hasM[i]?spendIds().reduce((a,id)=>a+catPlan(id,i)-sumTx(monthTx(i),id),0):"");br.push([B(L("totalSpend"))].concat(v.map(D),[D(tot(v))]))}
+  {const IC=v=>(v===""||v==null)?"":{v,s:v>0.5?7:v<-0.5?6:2};const v=MK.map((k,i)=>hasM[i]?investPlan(i)-sumTx(monthTx(i),"investing"):"");br.push(["Investing (plan − actual): red = not invested yet"].concat(v.map(IC),[IC(tot(v))]))}
+  br.push([],[H("Up card"),H("Loaded"),H("Spent"),H("Balance")]);for(const r of pluxeeRows())br.push([mLabel(r.k),r.load||"",r.spent||"",NB(r.bal)]);
+  br.push([],[H(L("subsTitle")),H("€"),H("Cycle")]);for(const s of S.subs)br.push([s.name,+s.amount,s.cycle==="yearly"?"Yearly, "+MN.en[(+s.month||1)-1]:"Monthly"]);
+  sh.push({name:"Budget",freeze:1,ts:9,widths:[40].concat(MK.map(()=>11),[12]),rows:br});
+  // ---- Extra cash
+  {const tp2=travelPot(),cp2=clothesPot(),pp2=purchPotRows(),cm2=curMonthIdx(),curK2=mkey(todayStr());
+  const cr=[[TT("Extra cash: "+fmt(cashBalance())+" € available")],[],[SEC("1 · Everyday + investing"),SEC(""),SEC(""),SEC(""),SEC(""),SEC(""),SEC(""),SEC(""),SEC(""),SEC("")],
+    [H("Month"),H("Everyday plan"),H("Everyday spent"),H("Under (+) / over (−)"),H("Investing plan"),H("Invested"),H("Not invested (+) / extra (−)"),H("Unallocated"),H("Extra cash"),H("Status")]];
+  MK.forEach((k,i)=>{const r=cashRow(i);cr.push([MKL[i],r.plan,r.has?r.act:"",r.has?D(r.under):"",r.ip,r.ia||"",r.has&&r.done?(v=>({v,s:v>0.5?7:v<-0.5?6:2}))(r.inv):(r.has?"pending":""),r.has?D(r.un):"",r.has?D(r.total):"",!r.has?"No expenses logged":r.done?{v:"Counted",s:12}:{v:"So far",s:13}])});
+  cr.push([B("Extra cash available"),YN(cashBalance())],[],[SEC("2 · Travel"),SEC(""),SEC(""),SEC(""),SEC(""),SEC("")],[H("Month"),H("Planned transfer"),H("Transferred"),H("Kept outside the pot (+)"),H("Spent on trips"),H("Travel pot balance")]);
+  for(const r of tp2.rows)if(r.k<=curK2||r.tf||r.sp)cr.push([mLabel(r.k),r.s,r.tf,D(r.s-r.tf),r.sp||"",NB(r.abal)]);
+  cr.push([],[SEC("3 · Clothes and big purchases"),SEC(""),SEC(""),SEC(""),SEC(""),SEC(""),SEC("")],[H("Month"),H("Clothes saved"),H("Clothes spent"),H("Clothes pot"),H("Big purchases saved"),H("Bought"),H("Big purchases pot")]);
+  MK.forEach((k,i)=>{if(i<=cm2)cr.push([MKL[i],cp2[i].save,cp2[i].sp||"",NB(cp2[i].bal),pp2[i].save,pp2[i].buy||"",NB(pp2[i].bal)])});
+  sh.push({name:"Extra cash",ts:9,widths:[16,15,15,18,15,13,22,13,13,20],rows:cr})}
+  // ---- Expenses
+  sh.push({name:"Expenses",freeze:1,ts:9,widths:[12,30,26,12,12,40],rows:[[H(L("date")),H(L("cat")),H(L("sub")),H(L("amount")),H("Paid with"),H(L("note"))]].concat(allTx().sort((a,b)=>a.date<b.date?-1:1).map(t=>[t.date,catName(t.cat),(t.cat==="trip"?tripName(t.sub):t.cat==="bigPurchases"?purchName(t.sub):t.sub)||"",+t.amount,t.plx?"Up":"",t.auto?"Automatic (from the plan)":t.note]))});
+  // ---- Weekly
+  const thu=w=>mkey(iso(addDays(w,3)));const lists=WEEKS.map(w=>txIn(w,addDays(w,6)));const real=WEEKS.map(w=>txIn(w,addDays(w,6),true).length>0);const nw=WEEKS.length;
+  const wr=[[B(L("month"))].concat(WEEKS.map((w,k)=>k===0||thu(w)!==thu(WEEKS[k-1])?B(mLabel(thu(w))):"")),[H(L("cat"))].concat(WEEKS.map(w=>H(iso(w))))];
+  wr.push(secRow("ACTUAL",nw));for(const id of allIds())wr.push([catName(id)].concat(lists.map(l=>sumTx(l,id)||"")));
+  wr.push([B(L("totalSpend"))].concat(lists.map(l=>{const v=spendIds().reduce((a,id)=>a+sumTx(l,id),0);return v?NB(v):""})));
+  wr.push(secRow("PLAN",nw));for(const id of allIds().filter(x=>x!=="trip"))wr.push([catName(id)].concat(WEEKS.map(w=>rangePlan(id,w,7)||"")));
+  wr.push(secRow("DIFFERENCE (plan − actual)",nw));for(const id of spendIds())wr.push([catName(id)].concat(WEEKS.map((w,k)=>real[k]?D(rangePlan(id,w,7)-sumTx(lists[k],id)):"")));
+  wr.push([B(L("totalSpend"))].concat(WEEKS.map((w,k)=>real[k]?D(spendIds().reduce((a,id)=>a+rangePlan(id,w,7)-sumTx(lists[k],id),0)):"")));
+  sh.push({name:"Weekly",freeze:2,ts:9,widths:[34].concat(WEEKS.map(()=>11)),rows:wr});
+  // ---- Purchases
+  const pr=[[H(L("item")),H("Planned price"),H(L("buyMonth")),H(L("bought")),H("Actual paid"),H("Saved (+) / extra (−)")]];
+  for(const x of plannedP()){const a=purchActual(x);pr.push([tx(x.name),+x.price,MN.en[(+x.month||1)-1]+" 2027",(x.bought||loggedOfP(x.id)>0)?{v:"✓",s:12}:"",a==null?"":a,a==null?"":D(dealOf(x))])}
+  pr.push([B(L("total")),NB(plannedP().reduce((a,x)=>a+(+x.price||0),0)),"","","",D(dealsSaved())],[],[H(L("date")),H("Other purchase"),H(L("amount")),H(L("note"))]);
+  for(const t of otherPurchTx())pr.push([t.date,purchName(t.sub)||L("unspecified"),+t.amount,t.note]);
+  pr.push([],[H(L("month")),H(L("monthlySave")),H(L("buys")),H(L("balance"))]);
+  for(const r of pp)pr.push([r.m,r.save,r.buy||"",r.bal<0?D(r.bal):NB(r.bal)]);
+  sh.push({name:"Purchases",freeze:1,ts:9,widths:[30,14,14,10,13,18],rows:pr});
+  // ---- Trips
+  const tr=[[H(L("trip")),H(L("from")),H(L("to")),H(L("tripBudget")),H(L("spentM")),H(L("leftT"))]];
+  for(const t of S.trips.slice().sort((a,b)=>a.start<b.start?-1:1)){const sp=S.tx.filter(x=>x.cat==="trip"&&x.sub===t.id).reduce((a,x)=>a+(+x.amount||0),0);const b=t.budget===""?"":+t.budget;tr.push([t.name,t.start,t.end,b,sp||"",b===""?"":D(b-sp)])}
+  tr.push([],[H(L("month")),H("Planned saving"),H("Trip budgets"),H("Planned balance"),H("Transferred"),H(L("spentM")),H("Actual balance")]);
+  for(const r of tp.rows)tr.push([mLabel(r.k),r.s,r.bud||"",D(r.pbal),r.tf||"",r.sp||"",r.abal<0?D(r.abal):NB(r.abal)]);
+  sh.push({name:"Trips",freeze:1,ts:9,widths:[30,14,14,14,13,12,15],rows:tr});
+  // ---- Vacation
+  const vr=[[H(L("period")),H(L("daysOff")),H(L("fromBal")),H(L("comp")),H(L("plan")),H(L("booked"))]].concat(S.vac.rows.map(r=>[tx(r.period),r.total,r.bal,r.comp||"",tx(r.plan),r.booked?{v:"✓",s:12}:""]));
+  vr.push([B(L("total")),NB(S.vac.rows.reduce((a,r)=>a+(+r.total||0),0)),NB(S.vac.rows.reduce((a,r)=>a+(+r.bal||0),0)),NB(S.vac.rows.reduce((a,r)=>a+(+r.comp||0),0))]);
+  vr.push([],[B(L("entitle")),S.vac.entitle],[B(L("carried")),S.vac.carried],[B(L("remaining")),YN(avail)],[],[H("Work from anywhere"),H("Days")]);
+  for(const u of S.vac.wfa.uses)vr.push([u.label,+u.days]);
+  vr.push([B("Days a year"),+S.vac.wfa.total],[B("Left"),YN(wfaLeft)]);
+  sh.push({name:"Vacation",freeze:1,ts:9,widths:[32,11,13,13,60,10],rows:vr});
+  // ---- Goals, tasks, habits, gym, books
+  sh.push({name:"Goals",freeze:1,ts:9,widths:[5,40,60,14,40],rows:[[H("#"),H(L("goal")),H(L("deadline")),H(L("status")),H(L("notes"))]].concat(S.goals.map((g,i)=>[i+1,tx(g.text),tx(g.deadline),STC(g.st),g.note]))});
+  sh.push({name:"Tasks",freeze:1,ts:9,widths:[14,70,14,40],rows:[[H(L("month")),H(L("tasks")),H(L("status")),H(L("notes"))]].concat(S.tasks.slice().sort((a,b)=>a.m-b.m).map(t=>[mLabel(MK[t.m]),tx(t.text),STC(t.st),t.note]))});
+  const hr=[[H(L("month")),H(L("habit")),H("Type"),H(L("done")),H(L("target")),H(L("rate")),H("Days ticked")]];
+  Object.keys(S.checks).sort().forEach(k=>S.habits.forEach(h=>{const d=(S.checks[k]||{})[h.id]||[];if(d.length){const tg=habitTarget(h,k);hr.push([mLabel(k),tx(h.name),hFreq(h)==="daily"?"Daily":(h.times||1)+"× "+(hFreq(h)==="weekly"?"a week":"a month"),d.length,tg,tg?PCT(d.length/tg):"",d.join(", ")])}}));
+  sh.push({name:"Habits",freeze:1,ts:9,widths:[14,40,14,8,9,9,60],rows:hr});
+  const gr=[[H(L("month")),H(L("weight")),H(L("fat")),H(L("muscle")),H(L("fatKg"))]].concat(GM.map(k=>{const a=S.gym.act[k]||{};const fk=(a.w!==""&&a.w!=null&&a.f!==""&&a.f!=null)?Math.round(a.w*a.f)/100:"";return [mLabel(k),a.w??"",a.f??"",a.m??"",fk]}));
+  gr.push([],[H("Day"),H(L("exercise")),H("Sets × reps"),H("First (kg)"),H("Latest (kg)"),H("Gain (kg)"),H("Sessions"),H("Status")]);
+  for(const d of S.gym.program)for(const e of d.ex){const ls=exLogs(e.id);gr.push([d.name,e.name,e.sets||"",ls.length?ls[0].w:"",ls.length?ls[ls.length-1].w:"",ls.length>1?D(ls[ls.length-1].w-ls[0].w):"",ls.length,e.active===false?"Not doing now":"Active"])}
+  sh.push({name:"Gym",ts:9,widths:[12,38,12,12,12,12,10,14],rows:gr});
+  sh.push({name:"Workout log",freeze:1,ts:9,widths:[12,10,38,12],rows:[[H(L("date")),H("Day"),H(L("exercise")),H("Weight (kg)")]].concat(S.gym.wlog.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).map(l=>{const d=S.gym.program.find(x=>x.id===l.day);const e=d&&d.ex.find(x=>x.id===l.ex);return [l.date,d?d.name:"",e?e.name:"(deleted)",+l.w]}))});
+  sh.push({name:"Books",freeze:1,ts:9,widths:[16,50,10,12],rows:[[H(L("month")),H(L("book")),H(L("pages")),H(L("status"))]].concat(S.books.map(b=>[tx(b.month),tx(b.title),b.pages,b.st===2?{v:L("bst")[2],s:12}:L("bst")[b.st]]))});
+  // ---- raw backup (used by Restore)
+  const json=JSON.stringify({app:"plan2027",saved:new Date().toISOString(),state:S});const chunks=[];for(let i=0;i<json.length;i+=30000)chunks.push([json.slice(i,i+30000)]);
+  sh.push({name:"_backup",rows:[["plan2027 backup — used by Restore, do not edit"]].concat(chunks)});
+  return sh;
+}
+function xlsxBlob(){return new Blob([buildXlsx(workbookSheets())],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
+async function downloadX(){const name=`plan-2027-backup-${todayStr()}.xlsx`;
+  if(IS_IOS&&navigator.canShare){try{const f=new File([xlsxBlob()],name,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});localStorage.setItem("plan2027_lastBackup",Date.now());if(ui.page==="backup"||ui.page==="home")render();return}}catch(e){if(e&&e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(xlsxBlob());a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);localStorage.setItem("plan2027_lastBackup",Date.now());if(ui.page==="backup"||ui.page==="home")render()}
+
+/* ---------------- Excel reader (restore) ---------------- */
+async function unzip(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf);let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error("not zip");
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={},dec=new TextDecoder();
+  for(let i=0;i<n;i++){const method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=dec.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;const st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);out[name]={method,data:u.subarray(st,st+cs)}}
+  return {async text(name){const f=out[name];if(!f)return null;let d=f.data;if(f.method===8){const s=new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"));d=new Uint8Array(await new Response(s).arrayBuffer())}return dec.decode(d)}};
+}
+async function readBackupXlsx(buf){
+  const z=await unzip(buf);const P=s=>new DOMParser().parseFromString(s,"application/xml");
+  const wb=P(await z.text("xl/workbook.xml"));const sheet=[...wb.getElementsByTagName("sheet")].find(s=>s.getAttribute("name")==="_backup");if(!sheet)throw new Error("no backup");
+  const rid=sheet.getAttribute("r:id")||sheet.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
+  const rels=P(await z.text("xl/_rels/workbook.xml.rels"));const rel=[...rels.getElementsByTagName("Relationship")].find(r=>r.getAttribute("Id")===rid);
+  let target=rel.getAttribute("Target");target=target.startsWith("/")?target.slice(1):"xl/"+target.replace(/^\.\//,"");
+  const ssx=await z.text("xl/sharedStrings.xml");const ss=ssx?[...P(ssx).getElementsByTagName("si")].map(si=>[...si.getElementsByTagName("t")].map(t=>t.textContent).join("")):[];
+  const sx=P(await z.text(target));const vals=[];
+  for(const c of sx.getElementsByTagName("c")){const r=c.getAttribute("r");if(!/^A\d+$/.test(r))continue;const row=+r.slice(1);if(row===1)continue;const t=c.getAttribute("t");let v="";
+    if(t==="s")v=ss[+c.getElementsByTagName("v")[0].textContent];else if(t==="inlineStr")v=[...c.getElementsByTagName("t")].map(x=>x.textContent).join("");else{const vv=c.getElementsByTagName("v")[0];v=vv?vv.textContent:""}
+    vals.push([row,v])}
+  vals.sort((a,b)=>a[0]-b[0]);return JSON.parse(vals.map(x=>x[1]).join(""));
+}
+async function importFile(file){
+  const buf=await file.arrayBuffer();let data;
+  if(file.name.toLowerCase().endsWith(".json"))data=JSON.parse(new TextDecoder().decode(buf));else data=await readBackupXlsx(buf);
+  if(!data||data.app!=="plan2027"||!data.state)throw new Error("bad");
+  if(PUBLIC&&(parseFloat(data.state.v)||0)<5.4){alert(L("oldBackup"));return}
+  if(!confirm(L("confirmImport")))return;S=migrate(data.state);save();render();toast(L("restored"));
+}
+
+/* ---------------- auto-save to a linked Excel file ---------------- */
+const fs={handle:null,perm:null,name:""};
+function fsState(){if(!fs.handle)return "none";return fs.perm==="granted"?"on":"off"}
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("plan2027",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbGet(k){const db=await idb();return new Promise(res=>{const r=db.transaction("kv").objectStore("kv").get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)})}
+async function idbSet(k,v){const db=await idb();return new Promise(res=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>res();t.onerror=()=>res()})}
+async function linkFile(){
+  try{const h=await window.showSaveFilePicker({suggestedName:"plan-2027-backup.xlsx",types:[{description:"Excel",accept:{"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":[".xlsx"]}}]});
+    fs.handle=h;fs.name=h.name;fs.perm="granted";await idbSet("fh",h);await writeFs(true);render()}catch(e){if(e.name!=="AbortError")console.error(e)}
+}
+async function resumeFs(){if(!fs.handle)return linkFile();try{fs.perm=await fs.handle.requestPermission({mode:"readwrite"});if(fs.perm==="granted")await writeFs(true)}catch(e){console.error(e)}render()}
+let fsTimer=null,fsBusy=false,fsAgain=false;
+function queueAutosave(){if(fsState()!=="on")return;clearTimeout(fsTimer);fsTimer=setTimeout(()=>writeFs(false),1200)}
+async function writeFs(loud){
+  if(fsBusy){fsAgain=true;return}fsBusy=true;
+  try{const w=await fs.handle.createWritable();await w.write(xlsxBlob());await w.close();localStorage.setItem("plan2027_lastBackup",Date.now());if(loud)toast(L("saved"))}
+  catch(e){console.error(e);toast(L("fileOpen"));if(e.name==="NotAllowedError"){fs.perm="prompt";render()}}
+  fsBusy=false;if(fsAgain){fsAgain=false;queueAutosave()}
+}
+async function initFs(){try{if(!("showSaveFilePicker" in window))return;const h=await idbGet("fh");if(!h)return;fs.handle=h;fs.name=h.name;fs.perm=await h.queryPermission({mode:"readwrite"});render()}catch(e){console.error(e)}}
+
+/* ---------------- start ---------------- */
+S=load();render();initFs();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+window.addEventListener("storage",e=>{if(e.key===STORE&&e.newValue){S=JSON.parse(e.newValue);render()}});
+</script>
+</body>
+</html>
